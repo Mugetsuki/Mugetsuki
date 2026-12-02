@@ -1,6 +1,13 @@
 # Kamu CV'si: rapor (3 Aralık 2026)
 
-Dosyalar: `Alperen-Yoruk-CV-Kamu-TR.docx/.pdf`, `Alperen-Yoruk-CV-Kamu-EN.docx/.pdf`. Repodaki kopyalarda iletişim ve doğum tarihi maskeli; tam hali yalnızca `E:\Users\pc\CV-2026-12\` içinde. Sarı vurgulu `[DOLDUR]` / `[FILL IN]` alanları: her dilde 15.
+Dosyalar: `Alperen-Yoruk-CV-Kamu-TR.docx/.pdf` ve `Alperen-Yoruk-CV-Kamu-EN.docx/.pdf`. Bunlar tek sayfalık asıl sürüm (revizyon, 3 Aralık). İlk 2 sayfalık sürüm `-uzun` ekiyle duruyor. Repodaki kopyalarda iletişim ve doğum tarihi maskeli; tam hali yalnızca `E:\Users\pc\CV-2026-12\` içinde.
+
+## 0. Tek sayfalık sürüm
+
+- Sayfa sayısı: TR 1, EN 1. Word'ün PDF çıktısında sayfa sayısı kontrol edildi, görüntüye çevrilip bakıldı. Taşma yok; profil ve yetkinlikler dışındaki her madde tek satır.
+- Kalan `[DOLDUR]` (her dilde 7): başvuru sayısı (X), kabul sayısı (Y), toplam fon tutarı, saha araştırmasındaki katılımcı sayısı (N), yüksek lisans mezuniyet tarihi, YDS puanı ve yılı, KPSS yılı ve P3 puanı.
+- **Biliniyorsa eklenebilir** (tek sayfalık CV'den çıkarıldı, uzun sürümde duruyor): askerlik durumu; lisans not ortalaması; Anadolu Görsel İletişim'in durumu (bırakıldıysa satırı silin); takip edilen programlar (AB, kalkınma ajansı vb.); CreativeMornings etkinlik ve katılımcı sayısı; BP "Gelişim Seninle" hibesinin yılı ve tutarı; Genç Kızılay'daki 15–20 kişilik gönüllü ekip; SPSS, STATA, NVivo; ALES; sertifikalar; Adalet Bakanlığı Bilgi İşlem stajı (2016); yüksek lisans dersleri.
+- **Doğrulanmalı:** "AB destek mekanizmaları" ve "Fizibilite" yetkinlik satırına ilan dili olduğu için kondu. Eski CV'lerde bu ikisinin doğrudan kanıtı yok. AB çağrılarıyla ya da fizibilite çalışmasıyla hiç uğraşılmadıysa satırdan silinmeli; mülakatta sorulabilir.
 
 ## 1. Pozisyon analizi
 
