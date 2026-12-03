@@ -1,38 +1,47 @@
 # CV raporu (3 Aralık 2026)
 
-## A. Güncel yön: çok alanlı CV
+## A. Güncel yön: çok alanlı CV (2. tur, kullanıcının cevaplarıyla)
 
-Kullanıcı kalkınma ajansına odaklanmak istemiyor; CV birden çok alanda değerlendirilebilmeli. Ana CV ve 3 varyant hazır. Hepsi tek sayfa (Word PDF'inde sayfa sayısı 1, görüntüye çevirip baktım). Varyantlarda yalnızca unvan, profil ve öne çıkanlar değişiyor.
+Kullanıcı kalkınma ajansına odaklanmak istemiyor; CV birden çok alanda değerlendirilebilmeli. Ana CV (TR/EN) ve 3 TR varyant, kullanıcının cevaplarına göre güncellendi. Hepsi tek sayfa (Word'ün sayfa sayımı 1, görüntüye çevirip baktım). Hiçbir dosyada `[DOLDUR]` kalmadı. Varyantlarda yalnızca unvan, profil ve öne çıkanlar değişiyor.
 
 | Dosya | Unvan | Kalan `[DOLDUR]` |
 |---|---|---|
-| `Alperen-Yoruk-CV-Genel-TR` / `-Genel-EN` | Sosyolog \| Çocuklarla Felsefe (P4C) · Proje Geliştirme · Sosyal Etki · Yapay Zekâ | 4 (X başvuru, Y kabul, tutar, mezuniyet) |
-| `Alperen-Yoruk-CV-Egitim-P4C-TR` | Çocuklarla Felsefe (P4C) ve Düşünme Eğitimi \| Sosyolog | 1 (mezuniyet) |
-| `Alperen-Yoruk-CV-Proje-TR` | Proje Geliştirme ve Sosyal Etki Uzmanı \| Sosyolog | 5 (+ katılımcı sayısı N) |
-| `Alperen-Yoruk-CV-ArGe-YZ-TR` | Ar-Ge, İnovasyon ve Yapay Zekâ Uygulamaları \| Sosyolog | 1 (mezuniyet) |
+| `Alperen-Yoruk-CV-Genel-TR` / `-Genel-EN` | Sosyolog \| Çocuklarla Felsefe (P4C) · Proje Geliştirme · Sosyal Etki · Yapay Zekâ | 0 |
+| `Alperen-Yoruk-CV-Egitim-P4C-TR` | Çocuklarla Felsefe (P4C) ve Düşünme Eğitimi \| Sosyolog | 0 |
+| `Alperen-Yoruk-CV-Proje-TR` | Proje Geliştirme ve Sosyal Etki Uzmanı \| Sosyolog | 0 |
+| `Alperen-Yoruk-CV-ArGe-YZ-TR` | Ar-Ge, İnovasyon ve Yapay Zekâ Uygulamaları \| Sosyolog | 0 |
 
-Önceki dosyalar silinmedi: `-Kamu-TR/EN` (tek sayfa, kalkınma ajansı odaklı) ve `-Kamu-TR/EN-uzun` (2 sayfa).
-Çıkarılanlar: "AB destek mekanizmaları" ve "Fizibilite" (kanıt yok); KPSS ve YDS satırları (kamu odağı kalktı; kamu ilanına başvurulursa `-Kamu` sürümü kullanılabilir).
+Önceki dosyalar silinmedi: `-Kamu-TR/EN` (tek sayfa, kalkınma ajansı odaklı) ve `-Kamu-TR/EN-uzun` (2 sayfa). Kamu dosyalarındaki eski `[DOLDUR]`'lar (YDS, KPSS vb.) olduğu gibi duruyor.
+
+### 2. turda ne değişti
+
+- **Kaesu Akademi:** Ayrı iş olarak en üste alındı. Unvan "Felsefe Atölyesi Eğitmeni ve Program Tasarımcısı (P4C)". Tarih yalnızca "2026": eldeki dosyalar Haziran–Kasım 2026 arasında, ama ~50 atölyenin hepsinin bu aralıkta olduğu doğrulanamadı. Maddeler: 50+ atölye (7–17 yaş), Worley'nin Felsefe Makinesi yöntemiyle topluluk içinde sorgulama, 20 günlük değer programı, 9 oturumluk P4C, 5 günlük kamp; ön-son ölçekler ve bireysel çocuk gelişim raporları.
+- **P4C sertifikası:** Yazılmadı. Yetkinlikte "P4C yöntemi (Worley)". Lipman kanıtlarda (bilgi bankası, Kaesu klasörü) geçmediği için yazılmadı.
+- **Aile:** Uzmanlık alanlarından çıktı. Yerine "Çocuk Gelişimi ve Değerlendirme" satırı geldi; Eğitim-P4C varyantındaki "veli formları" ifadesi de kaldırıldı.
+- **Yapay zekâ:** "Projeler" bölümü yerine "Yapay Zekâ Destekli Çalışmalar" bölümü (4 satır). ArGe-YZ varyantında öne çıkanların üçü de YZ ve Ar-Ge üzerine.
+- **ORIGINN:** Rakamlar şirket içi bilgi, kaldırıldı. Maddeler rakamsız: hibe çağrısı takibi ve uygunluk analizi, başvuru dosyaları, saha araştırması, Karşıyaka Belediyesi raporu.
+- **Saha araştırması:** "100+ kişiyle görüşme" (Bozcaada Caz Festivali ve KÖK).
+- **Yüksek lisans:** "Devam ediyor (beklenen mezuniyet: Haziran 2027)". TR'de bu satır iki satıra kayıyor; zorunlu ifade korunsun diye kısaltılmadı.
 
 ### Alan → kanıt
 
 | Alan | Durum | Kanıt (kaynak) | CV'de nasıl geçiyor |
 |---|---|---|---|
-| Sosyoloji ve sosyal araştırma | **Güçlü** | Sosyoloji lisansı (İKÇÜ 2022); Bozcaada ve KÖK saha araştırması (eski CV'ler) | Lisans, anket/görüşme, nitel-nicel analiz |
-| Proje geliştirme ve hibe | **Güçlü** | ORIGINN 10/2022–06/2026; Karşıyaka Belediyesi raporu; BP hibesi (eski CV'ler) | Deneyim maddeleri, öne çıkanlar |
-| Felsefe ve P4C | **Güçlü (tasarım) / belirsiz (uygulama rolü)** | Kaesu Akademi: Temmuz 2026 için 20 günlük felsefe ve girişimcilik atölyesi programı (11–12 yaş, 12 çocuk; `E:\Users\pc\Kaesu_Akademi_20_Gunluk_...docx`), kamp sonu değerlendirme tablosu (8 çocuk adı, Eylül 2026); Ekim 2026 için 9 oturumluk P4C planı (7–12 yaş, Worley); Kasım 2026'da 5 günlük "İyi bir hayat nedir?" kampı: 5 çocuğun formları, ön-son ölçekleri ve bireysel raporları (`E:\Users\pc\Kaesu-Felsefe-Atolyesi\`), 63 sayfalık moderatör kitapçığı (repo `office/byte-991c`); Filya markası (P4C ve aile danışmanlığı); P4C sertifikası YOK (yalnızca araştırıldı, `projeler/filya.md`) | "Program Tasarımı" olarak yazıldı; moderatörlük doğrulanırsa unvan değişmeli |
-| Aile ve çocuk | **Zayıf** | Çocuk: Kaesu'da sosyal, duygusal ve düşünme gelişimi değerlendirme tablosu, bireysel raporlar, veli formları. Aile: yalnızca Filya'daki aile danışmanlığı fikri ve bir kariyer araştırması; uygulama kanıtı yok | Yalnızca çocuk gelişimi değerlendirmesi yazıldı; "aile danışmanlığı" yazılmadı |
-| Yapay zekâ ve dijital araçlar | **Güçlü** | Claude Code, Codex, Gemini ve OpenCode'un ortak bilgi bankasıyla çalıştığı çok ajanlı düzen (`AJANLAR-ICIN.md`, Ekim 2026'dan beri); GitHub Actions ile bulutta borsa bildirim sistemi (`projeler/borsa-bildirim.md`); Türkçe sesli asistan prototipi (`projeler/tsukaze.md`, kullanıcı beğenmedi, CV'ye konmadı); yüksek lisansta YZ ve telif hukuku dönem ödevi (2025) ve YZ ile literatür taraması sunumu | Uzmanlık satırı, Projeler, ArGe-YZ varyantı |
+| Sosyoloji ve sosyal araştırma | **Güçlü** | Sosyoloji lisansı (İKÇÜ 2022); Bozcaada ve KÖK saha araştırması (eski CV'ler); 100+ görüşme (kullanıcı beyanı, 3 Aralık 2026) | Uzmanlık satırı, öne çıkanlar, ORIGINN maddesi |
+| Proje geliştirme ve hibe | **Güçlü** | ORIGINN 10/2022–06/2026; Karşıyaka Belediyesi raporu; BP hibesi (eski CV'ler). Başvuru, kabul ve fon rakamları şirket içi, paylaşılamıyor | Rakamsız deneyim maddeleri |
+| Felsefe ve P4C | **Güçlü** | Kullanıcı beyanı: ~50 ücretli atölyeyi hem tasarladı hem yürüttü. Dosyalar: 20 günlük değer atölyeleri (Temmuz 2026, 11–12 yaş), 9 oturumluk P4C planı (Ekim 2026, 7–12 yaş, Worley), 5 günlük "İyi bir hayat nedir?" kampı (Kasım 2026, 11–17 yaş; çocuk formları, ön-son ölçekler, bireysel raporlar, 63 sayfalık moderatör kitapçığı). Sertifika YOK; alan kendi okumalarıyla öğrenildi | Ayrı iş kalemi, uzmanlık satırı, öne çıkanlar |
+| Çocuk gelişimi ve değerlendirme | **Güçlü** | Kaesu öğrenci değerlendirme tablosu, ön-son ölçekler, gözlem formları, bireysel çocuk raporları (`E:\Users\pc\Kaesu-Felsefe-Atolyesi\`) | "Aile" satırının yerine geçti |
+| Aile | **Yok** | Somut iş yok; yeni yönetmelikle sosyologlar aile danışmanlığına giremiyor | CV'den çıkarıldı |
+| Yapay zekâ destekli çalışma | **Güçlü** | Departmanlara ayrılmış çok ajanlı ekip (Claude Code, Codex, Gemini; ortak bilgi bankası `AJANLAR-ICIN.md`, Agent Office); 50 makalelik bibliyometrik derleme, 68 atıf bağı, 25 slaytlık sunum (`arastirmalar/2026-11-14-marka-literatur-derlemesi.md`); Kaesu kitapçık, defter ve çocuk raporları (`projeler/filya.md`, `gunluk/2026-11.md`); borsa ve haber bildirimi, GitHub Actions + Telegram (`projeler/borsa-bildirim.md`); Pikora sosyal medya kiti (25 görsel, 24 hikâye; `projeler/pikora.md`); YZ ve telif hukuku dönem ödevi (2025) | Ayrı bölüm (4 satır), ArGe-YZ öne çıkanları |
+| İş ilanı otomasyonu | **Zayıf** | Yalnızca Codex'te günlük ilan taraması "kurulmuş olabilir" notu (`projeler/diger.md`) | Yazılmadı; yalnızca borsa ve haber bildirimi yazıldı |
 | Dijital Üniversite YZ modülleri | **Yok (yalnızca başvuru)** | Başvuru Ekim 2026, dersler Mart 2027 | CV'ye konmadı |
 
-### Kullanıcıya sorulacaklar (yeni)
+Not: Bibliyometrik derleme bir kurumsal iletişim yüksek lisans öğrencisi için yapılmıştı. CV'de konusu değil, yöntemi (YZ destekli tarama ve atıf ağı analizi) yazıldı.
 
-1. **Kaesu Akademi'deki rolün ne?** Atölyeleri kendin mi yürüttün (moderatör, kolaylaştırıcı), yoksa yalnızca programı mı tasarladın? Kaesu Akademi nedir, nerededir? Ücretli bir iş mi, gönüllü mü, kendi girişimin mi?
-2. **Kaç atölye ve kaç çocuk?** Temmuz 2026'daki 20 günlük program uygulandı mı, kaç çocuk katıldı? Ekim 2026'daki P4C programı yapıldı mı? Kasım kampında 5 çocuk tamamladı; başlayan kaç kişiydi?
-3. **P4C eğitimi ya da sertifikası var mı?** (ör. Boğaziçi Enstitüsü/İÜC P4C Uygulayıcı, SAPERE/Thoughtful, IAPC). Yoksa CV'de "eğitim" diye bir şey yazılmadı.
-4. **Aile alanında somut ne yaptın?** Veli görüşmesi, aile danışmanlığı eğitimi, Filya'da hizmet verildi mi? Kanıt yoksa bu alan "çocuk" olarak kalmalı.
-5. **Yapay zekâyla somut ne yaptın?** CV'de yazanlar: çok ajanlı iş akışı, bildirim otomasyonu, dönem ödevi. Bunlara eklenecek bir sonuç var mı (zaman tasarrufu, kurulan sistem sayısı, kullanan kişi)?
-6. Önceki sorular hâlâ açık: ORIGINN'de başvuru ve kabul sayısı ile fon tutarı, saha araştırmasındaki katılımcı sayısı, yüksek lisansın beklenen mezuniyet tarihi ve tez konusu.
+### Açık kalan (isteğe bağlı)
+
+1. Kaesu'daki atölyelerin başlangıç ayı biliniyorsa tarih "AA/YYYY – 11/2026" yapılabilir.
+2. İş ilanı otomasyonu gerçekten çalışıyorsa YZ bölümüne eklenebilir.
 
 ---
 
