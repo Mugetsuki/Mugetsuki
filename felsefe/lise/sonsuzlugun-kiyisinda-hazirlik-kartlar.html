@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sonsuzluğun Kıyısında · Lise moderatör kılavuzu</title>
+<style>
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-400.ttf); font-weight: 400; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-600.ttf); font-weight: 600; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-700.ttf); font-weight: 700; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-800.ttf); font-weight: 800; }
+@font-face { font-family: "Literata"; src: url(fonts/Literata-400.ttf); font-weight: 400; }
+@font-face { font-family: "Literata"; src: url(fonts/Literata-600.ttf); font-weight: 600; }
+
+:root { --koyu:#202B23; --krem:#F3EEC8; --sari:#FFD85F; --turuncu:#F47A3C;
+        --raised:#FAF7E3; --line:#D9D2A6; --muted:#4C584F; }
+@page { size: A4; margin: 13mm 14mm 14mm 14mm; background: var(--krem);
+        @bottom-right { content: counter(page); font-family: "Albert Sans"; font-size: 9pt; color: #4C584F; } }
+@page kartlar { margin: 10mm; @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { font-family: "Albert Sans", sans-serif; font-size: 9.8pt; line-height: 1.34; color: var(--koyu); }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-family: "Literata"; font-weight: 600; font-size: 25pt; line-height: 1.1; }
+h2 { font-family: "Literata"; font-weight: 600; font-size: 14pt; margin: 0 0 1.5mm; }
+.label { font-weight: 600; font-size: 8.5pt; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.alt { color: var(--muted); margin-top: 1.5mm; }
+
+.akis { width: 100%; border-collapse: collapse; margin-top: 6mm; }
+.akis th { text-align: left; font-size: 8.5pt; color: var(--muted); font-weight: 700; padding: 0 2mm 1.5mm; border-bottom: .4mm solid var(--koyu); }
+.akis td { padding: 2mm; border-bottom: .3mm solid var(--line); vertical-align: top; }
+.akis td.dk { font-weight: 800; white-space: nowrap; width: 15mm; }
+.akis td.ad { font-weight: 700; width: 52mm; }
+.akis tr.vurgu td { background: var(--sari); }
+
+.kutu { background: var(--raised); border: .35mm solid var(--line); border-radius: 4mm; padding: 3.5mm 4.5mm; margin-top: 5mm; }
+.kutu-sari { background: var(--sari); border-radius: 5mm; padding: 4mm 5mm; margin-top: 5mm; }
+
+.adim { margin-top: 5mm; break-inside: avoid-page; }
+.adim-bas { display: flex; align-items: baseline; gap: 3mm; border-bottom: .4mm solid var(--koyu); padding-bottom: 1.2mm; margin-bottom: 2mm; }
+.no { background: var(--koyu); color: var(--krem); font-weight: 800; border-radius: 99mm; padding: .5mm 2.6mm; font-size: 10pt; }
+.adim-bas h2 { margin: 0; flex: 1; }
+.sure { font-weight: 800; }
+.mlz { font-size: 9pt; color: var(--muted); margin-bottom: 1.5mm; }
+.soyle { font-family: "Literata"; font-size: 10.4pt; border-left: 1.2mm solid var(--sari); padding: .6mm 0 .6mm 3mm; margin: 1.8mm 0; }
+.etiket { font-weight: 700; margin-top: 2mm; }
+ul, ol { margin: .8mm 0 0; padding-left: 5mm; }
+li { margin: .5mm 0; }
+.tikanirsa { background: var(--raised); border: .35mm dashed #6E7A6F; border-radius: 3mm; padding: 2mm 3mm; margin-top: 2mm; }
+.tikanirsa b { font-weight: 800; }
+.tahta { font-family: "Literata"; background: #fff; border: .35mm solid var(--line); border-radius: 3mm; padding: 2.5mm 4mm; margin: 2mm 0; }
+.tahta ol { margin: 0; }
+.yeni { display: inline-block; background: var(--turuncu); color: var(--koyu); font-weight: 800; font-size: 8pt; border-radius: 99mm; padding: .3mm 2.2mm; vertical-align: 1mm; }
+
+.kartlar { page: kartlar; break-before: page; }
+.kart-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 4mm; }
+.k { min-width: 0; height: 66mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6mm; font-family: "Literata"; font-weight: 600; font-size: 17pt; line-height: 1.2; }
+.k.yon.buyuk { height: 130mm; font-size: 28pt; }
+.k.yon { background: var(--sari); font-family: "Albert Sans"; font-weight: 800; font-size: 19pt; }
+</style>
+</head>
+<body>
+<p class="label">Kaesu Akademi · Lise · Sonsuzluğun Kıyısında</p>
+<h1 style="margin-top:2mm">Hazırlık ve kartlar</h1>
+<div class="kutu">
+  <p class="etiket" style="margin-top:0">Malzemeler</p>
+  <ul>
+    <li>Kişi başı yarım A4 ve kalem (kapanışta robota not)</li>
+    <li>Mızrak için bir kâğıt (buruşturulacak)</li>
+    <li>Bir kâğıt şerit ve bant ya da zımba (halka)</li>
+    <li>Tahta ve kalem</li>
+    <li>Kitaptaki Uyaran metni (sf. 193)</li>
+  </ul>
+  <p class="etiket">Kesim ve yerleşim</p>
+  <ul>
+    <li>Sonraki iki sayfadaki kartları kesik çizgilerden kes.</li>
+    <li>SONLU ve SONSUZ kartları: odanın karşılıklı iki duvarına (1. adım ve kapanış).</li>
+    <li>BAKARAK ve DÜŞÜNEREK kartları: odanın iki yanına (4. adım).</li>
+    <li>Cümle kartları moderatörde kalır, 4. adımda sırayla okunur. Boş karta öğrencilerden gelen bir cümle yazılabilir.</li>
+    <li>Sıraları kenara çek; öğrenciler birkaç kez yer değiştirecek.</li>
+  </ul>
+</div>
+<!-- KARTLAR -->
+<section class="kartlar">
+  <p class="label">Kes ve kullan · Adım 1 ve 4 · Yön kartları</p>
+  <div class="kart-izgara">
+    <div class="k yon buyuk"><div>SONLU</div></div>
+    <div class="k yon buyuk"><div>SONSUZ</div></div>
+    <div class="k yon buyuk"><div>BAKARAK<br>öğrenilir</div></div>
+    <div class="k yon buyuk"><div>DÜŞÜNEREK<br>öğrenilir</div></div>
+  </div>
+</section>
+<section class="kartlar">
+  <p class="label">Kes ve kullan · Adım 4 · Cümle kartları</p>
+  <div class="kart-izgara">
+    <div class="k"><div>6 × 8 = 48</div></div>
+    <div class="k"><div>Yarın yağmur yağacak.</div></div>
+    <div class="k"><div>Evren sonsuzdur.</div></div>
+    <div class="k"><div>Hiçbir şey sonsuzdan büyük olamaz.</div></div>
+    <div class="k"><div>Her olayın bir sebebi vardır.</div></div>
+    <div class="k"><div>Arkadaşım bana yalan söylemedi.</div></div>
+    <div class="k"><div>İyi bir hayat mutlu bir hayattır.</div></div>
+    <div class="k" style="color:#4C584F;font-weight:400;font-size:12pt">(Boş kart: öğrencilerden gelen bir cümle)</div>
+  </div>
+</section>
+
+
+</body>
+</html>
