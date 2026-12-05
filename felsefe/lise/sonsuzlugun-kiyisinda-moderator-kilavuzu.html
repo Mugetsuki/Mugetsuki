@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sonsuzluğun Kıyısında · Lise moderatör kılavuzu</title>
+<style>
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-400.ttf); font-weight: 400; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-600.ttf); font-weight: 600; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-700.ttf); font-weight: 700; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-800.ttf); font-weight: 800; }
+@font-face { font-family: "Literata"; src: url(fonts/Literata-400.ttf); font-weight: 400; }
+@font-face { font-family: "Literata"; src: url(fonts/Literata-600.ttf); font-weight: 600; }
+
+:root { --koyu:#202B23; --krem:#F3EEC8; --sari:#FFD85F; --turuncu:#F47A3C;
+        --raised:#FAF7E3; --line:#D9D2A6; --muted:#4C584F; }
+@page { size: A4; margin: 13mm 14mm 14mm 14mm; background: var(--krem);
+        @bottom-right { content: counter(page); font-family: "Albert Sans"; font-size: 9pt; color: #4C584F; } }
+@page kartlar { margin: 10mm; @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { font-family: "Albert Sans", sans-serif; font-size: 9.8pt; line-height: 1.34; color: var(--koyu); }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-family: "Literata"; font-weight: 600; font-size: 25pt; line-height: 1.1; }
+h2 { font-family: "Literata"; font-weight: 600; font-size: 14pt; margin: 0 0 1.5mm; }
+.label { font-weight: 600; font-size: 8.5pt; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.alt { color: var(--muted); margin-top: 1.5mm; }
+
+.akis { width: 100%; border-collapse: collapse; margin-top: 6mm; }
+.akis th { text-align: left; font-size: 8.5pt; color: var(--muted); font-weight: 700; padding: 0 2mm 1.5mm; border-bottom: .4mm solid var(--koyu); }
+.akis td { padding: 2mm; border-bottom: .3mm solid var(--line); vertical-align: top; }
+.akis td.dk { font-weight: 800; white-space: nowrap; width: 15mm; }
+.akis td.ad { font-weight: 700; width: 52mm; }
+.akis tr.vurgu td { background: var(--sari); }
+
+.kutu { background: var(--raised); border: .35mm solid var(--line); border-radius: 4mm; padding: 3.5mm 4.5mm; margin-top: 5mm; }
+.kutu-sari { background: var(--sari); border-radius: 5mm; padding: 4mm 5mm; margin-top: 5mm; }
+
+.adim { margin-top: 5mm; break-inside: avoid-page; }
+.adim-bas { display: flex; align-items: baseline; gap: 3mm; border-bottom: .4mm solid var(--koyu); padding-bottom: 1.2mm; margin-bottom: 2mm; }
+.no { background: var(--koyu); color: var(--krem); font-weight: 800; border-radius: 99mm; padding: .5mm 2.6mm; font-size: 10pt; }
+.adim-bas h2 { margin: 0; flex: 1; }
+.sure { font-weight: 800; }
+.mlz { font-size: 9pt; color: var(--muted); margin-bottom: 1.5mm; }
+.soyle { font-family: "Literata"; font-size: 10.4pt; border-left: 1.2mm solid var(--sari); padding: .6mm 0 .6mm 3mm; margin: 1.8mm 0; }
+.etiket { font-weight: 700; margin-top: 2mm; }
+ul, ol { margin: .8mm 0 0; padding-left: 5mm; }
+li { margin: .5mm 0; }
+.tikanirsa { background: var(--raised); border: .35mm dashed #6E7A6F; border-radius: 3mm; padding: 2mm 3mm; margin-top: 2mm; }
+.tikanirsa b { font-weight: 800; }
+.tahta { font-family: "Literata"; background: #fff; border: .35mm solid var(--line); border-radius: 3mm; padding: 2.5mm 4mm; margin: 2mm 0; }
+.tahta ol { margin: 0; }
+.yeni { display: inline-block; background: var(--turuncu); color: var(--koyu); font-weight: 800; font-size: 8pt; border-radius: 99mm; padding: .3mm 2.2mm; vertical-align: 1mm; }
+
+.kartlar { page: kartlar; break-before: page; }
+.kart-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 4mm; }
+.k { min-width: 0; height: 66mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6mm; font-family: "Literata"; font-weight: 600; font-size: 17pt; line-height: 1.2; }
+.k.yon.buyuk { height: 130mm; font-size: 28pt; }
+.k.yon { background: var(--sari); font-family: "Albert Sans"; font-weight: 800; font-size: 19pt; }
+</style>
+</head>
+<body>
+
+<p class="label">Kaesu Akademi · Felsefe atölyesi · Lise (14–18)</p>
+<h1 style="margin-top:2mm">Sonsuzluğun Kıyısında</h1>
+<p class="alt">Moderatör kılavuzu · 90 dakika · Temalar: savlar, sonsuzluk · Malzeme: kâğıt, kalem, tahta</p>
+
+<table class="akis">
+  <tr><th>Süre</th><th>Adım</th><th>Ne oluyor</th></tr>
+  <tr><td class="dk">10 dk</td><td class="ad">1. Sonsuz mu, çok mu büyük?</td><td>Sonlu ve sonsuz duvarları arasındaki çizgide yer alma</td></tr>
+  <tr><td class="dk">10 dk</td><td class="ad">2. Hikâye ve Açık Soru 1</td><td>Metuşelah'ın robotu; el kaldırarak oylama</td></tr>
+  <tr><td class="dk">20 dk</td><td class="ad">3. Sınıf evren olsun</td><td>Kâğıt mızrak, Lucretius'un savı, kâğıt halka</td></tr>
+  <tr><td class="dk">15 dk</td><td class="ad">4. Bakarak mı, düşünerek mi?</td><td>Odanın iki yanına cümle cümle geçme</td></tr>
+  <tr><td class="dk">15 dk</td><td class="ad">5. Hilbert Oteli</td><td>Dolu bir otele yeni misafir: ∞ + 1, ∞ + ∞</td></tr>
+  <tr><td class="dk">15 dk</td><td class="ad">6. Kendi hayatına taşı</td><td>İkililer, sonra çember</td></tr>
+  <tr class="vurgu"><td class="dk">5 dk</td><td class="ad">7. Kapanış</td><td>Çizgiye geri dönüş ve robota not</td></tr>
+</table>
+
+<div class="kutu">
+  <p class="etiket" style="margin-top:0">Gelmeden hazırla</p>
+  <ul>
+    <li>Kişi başı yarım A4 (kapanışta robota not için), bir kâğıt şerit ve yapıştırmak için bir parça bant ya da zımba.</li>
+    <li>Son sayfadaki kartları kes. Odanın iki ucuna "SONLU" ve "SONSUZ" kartlarını, iki yanına "BAKARAK" ve "DÜŞÜNEREK" kartlarını koy.</li>
+    <li>Sıralar kenara çekilsin. Öğrenciler birkaç kez yer değiştirecek, ortada yürüyecek yer kalsın.</li>
+  </ul>
+</div>
+
+<div class="kutu-sari">
+  <p class="etiket" style="margin-top:0">Bu oturumda neyin peşindeyiz?</p>
+  <p>Evren sonsuz mu sorusunu çözmek değil. Öğrenciler bir savın parçalarını görsün, gizli bir varsayımı kendileri yakalasın ve bazı soruların bakarak değil düşünerek cevaplandığını fark etsin. Sen cevap vermezsin. Sen yalnızca "Neden?", "Bir örnek verir misin?" ve "Kim katılmıyor?" diye sorarsın.</p>
+</div>
+
+<!-- ADIM 1 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">1</span><h2>Sonsuz mu, sadece çok mu büyük?</h2><span class="sure">10 dk</span></div>
+  <p class="mlz">Malzeme: SONLU ve SONSUZ kartları, odanın iki ucunda</p>
+  <p class="soyle">"Bu duvar sonlu, şu duvar sonsuz. Ben bir şey söyleyeceğim. Sizce o şey ne kadar sonluysa ya da sonsuzsa aradaki çizgide oraya geçin."</p>
+  <p>Sırayla oku: <b>dünyadaki kum taneleri · gökteki yıldızlar · π'nin basamakları · zaman · bir insanın aklına gelebilecek bütün düşünceler · oynanabilecek bütün satranç oyunları</b>.</p>
+  <p class="etiket">Her turda</p>
+  <ul>
+    <li>Uçlarda duran birer kişiye sor: <i>"Neden orada durdun?"</i> Ortada durana sor: <i>"Neden karar veremedin?"</i></li>
+    <li>Doğruyu sen söyleme. "Kum tanesi aslında sonlu" gibi bir düzeltme yapma; tartışma 3. adımda kendiliğinden döner.</li>
+  </ul>
+  <p class="soyle">Son turda: "Zaman için durduğunuz yeri aklınızda tutun. Dersin sonunda buraya geri döneceğiz."</p>
+  <p class="etiket">Beklenen</p>
+  <ul>
+    <li>"Kum tanesi sayılamaz ama sonsuz değil." Fark etmeleri gereken ayrım tam bu: sayamamak ile sonsuz olmak aynı şey mi?</li>
+    <li>Satranç oyunları sonludur ama evrendeki atomlardan daha fazladır. Bunu sen söyleme; biri bilirse ona söz ver.</li>
+  </ul>
+</div>
+
+<!-- ADIM 2 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">2</span><h2>Hikâye ve Açık Soru 1</h2><span class="sure">10 dk</span></div>
+  <p class="mlz">Malzeme: kitaptaki Uyaran metni (sf. 193)</p>
+  <p>Metuşelah'ın hikâyesini kitaptan olduğu gibi oku. Sonra:</p>
+  <p class="soyle">"Sizce robot ne keşfedecek? Uzayın sonsuza kadar gittiğini mi, yoksa bir sonu olduğunu mu öğrenecek?"</p>
+  <p>El kaldırarak oylat: <b>bir sınır bulacak</b> / <b>sonsuza kadar gidecek</b> / <b>başka bir şey</b>. Tahtaya üç sütun aç, sayıları yaz.</p>
+  <ul>
+    <li>Her sütundan bir kişi gerekçesini söylesin.</li>
+    <li>"Başka" diyen çıkarsa, örneğin "Dönüp başladığı yere gelir", üstüne git: <i>"Bu sınır mı, sonsuz mu?"</i> Kimse "başka" demezse ipucu verme; bu fikir 3. adımda gelecek.</li>
+    <li>Gizli sorular (yüksek sesle sorma, aklında olsun): Evren sonsuz mudur? Dairesel ya da döngüsel olabilir mi?</li>
+  </ul>
+</div>
+
+<!-- ADIM 3 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">3</span><h2>Sınıf evren olsun: mızrak deneyi</h2><span class="sure">20 dk</span></div>
+  <p class="mlz">Malzeme: bir kâğıt (buruşturulup mızrak olacak), bir kâğıt şerit, bant ya da zımba, tahta</p>
+  <p class="soyle">"Bu oda evren olsun. Lucretius diye bir Romalı filozof, evrenin ucuna yürüyüp mızrak atan birini hayal etmemizi istiyor. Bir gönüllü?"</p>
+  <p>Gönüllü duvara kadar yürür ve buruşturulmuş kâğıdı duvara fırlatır. Kâğıt çarpar ve düşer.</p>
+  <p class="soyle">"Çarptı. Demek ki evrenin sonu burası mı? Duvarın arkasında ne var?"</p>
+  <p>Birkaç cevap al, sonra savı tahtaya yaz:</p>
+  <div class="tahta">
+    <ol>
+      <li>Mızrak ya bir engele çarpar ya da çarpmaz.</li>
+      <li>Çarparsa, engelin ötesinde bir şey vardır.</li>
+      <li>Çarpmazsa, evren devam ediyordur.</li>
+    </ol>
+    <p style="margin-top:1mm"><b>Sonuç:</b> İki durumda da evren sonsuzdur.</p>
+  </div>
+  <p class="soyle">"Lucretius'un gerekçelerine katılıyor musunuz? Bu savı yıkmak isteseniz hangi satıra saldırırdınız?" (Açık Soru 2)</p>
+  <p class="etiket">Kâğıt halka hamlesi</p>
+  <p>Tartışma 2. satırda takılırsa ya da herkes sava katılırsa, kâğıt şeridin uçlarını birleştirip halka yap. Parmağınla halkanın üstünde "karınca" yürüt.</p>
+  <p class="soyle">"Bu karınca hiç bir kenara çarpıyor mu? Peki halka sonsuz mu?"</p>
+  <ul>
+    <li>Hedef: 3. satırın gizli varsayımını kendileri bulsun: <b>"Kenarı olmayan şey sonsuzdur."</b> Halka kenarsız ama sonlu.</li>
+    <li>Sonra 2. satıra dön: <i>"Bir kenar varsa ötesinde mutlaka bir şey mi olmalı? 'Hiçbir şey' de bir şey midir?"</i></li>
+    <li>Tahtada satırların yanına öğrencilerin itirazlarını adlarıyla yaz. Sav, sınıfın ortak malı olsun.</li>
+  </ul>
+  <div class="tikanirsa"><b>Tıkanırsa:</b> "Dünyanın yüzeyinde dümdüz yürüsem bir kenara çarpar mıyım? Dünya sonsuz mu?" Halka hamlesinin sözlü hali budur.</div>
+</div>
+
+<!-- ADIM 4 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">4</span><h2>Bakarak mı, düşünerek mi?</h2><span class="sure">15 dk</span></div>
+  <p class="mlz">Malzeme: BAKARAK ve DÜŞÜNEREK kartları odanın iki yanında; son sayfadaki cümle kartları</p>
+  <p class="soyle">"Bazı şeyleri öğrenmek için gidip bakmamız gerekir. Bazılarını oturduğumuz yerden, düşünerek biliriz. Bu cümleyi nasıl öğrenirdiniz? Tarafınızı seçin."</p>
+  <p>Kartları sırayla oku. Her kartta iki taraftan birer kişi konuşsun.</p>
+  <ul>
+    <li><b>6 × 8 = 48</b> ve <b>Yarın yağmur yağacak</b>: kolay başlangıç. Ayrımı oturtur.</li>
+    <li><b>Evren sonsuzdur</b>: asıl kart. Burada kitaptaki örneği anlat. Max "Cevabı bilmek için ucuna gitmek gerekir" diyor, Leela ise "Bu soru 6 çarpı 8 gibi düşünerek de cevaplanabilir" diyor. <i>"Siz kimin tarafındasınız?"</i></li>
+    <li><b>Hiçbir şey sonsuzdan büyük olamaz</b>: 5. adıma köprü. Cevabı açık bırak: "Az sonra bunu deneyeceğiz."</li>
+    <li><b>Her olayın bir sebebi vardır</b>, <b>Arkadaşım bana yalan söylemedi</b> ve <b>İyi bir hayat mutlu bir hayattır</b>: grup ikiye bölünür. Burada hızlanma, en iyi tartışmalar bu kartlarda çıkar.</li>
+  </ul>
+  <div class="tikanirsa"><b>Tıkanırsa:</b> "Bunu yanlışlayan bir şey görebilir misin? Görebiliyorsan bakarak, göremiyorsan düşünerek mi öğreniyoruz?"</div>
+</div>
+
+<!-- ADIM 5 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">5</span><h2>Hilbert Oteli</h2><span class="sure">15 dk</span></div>
+  <p class="mlz">Malzeme: tahta (oda numaraları: 1, 2, 3, 4, …)</p>
+  <p class="soyle">"Sonsuz odası olan bir otel düşünün. Odaların hepsi dolu. Gece yarısı bir misafir geliyor. Resepsiyondasınız. Kimseyi kapı dışarı etmeden onu yerleştirebilir misiniz?"</p>
+  <ul>
+    <li>Önce ikili düşünsünler (2 dk). Cevap: herkes bir sonraki odaya geçer, 1 numara boşalır. Bulan kişi tahtada oklarla göstersin.</li>
+    <li>Sonra: <i>"Bu kez sonsuz yolcusu olan bir otobüs geldi."</i> Cevap: herkes oda numarasının iki katına geçer, tek numaralı odaların hepsi boşalır.</li>
+  </ul>
+  <p class="soyle">"Peki ∞ + 1 kaç eder? ∞ + ∞? Kitabın sorusu şuydu: Sonsuzluktan daha büyük olan nedir?"</p>
+  <p class="etiket">Olası itirazlar ve takip soruları</p>
+  <ul>
+    <li><b>"Böyle bir otel olamaz."</b> → <i>"Olamaz mı, yoksa sadece göremeyiz mi?"</i> Bu itirazla 4. adıma dönülür: bunu bakarak mı, düşünerek mi biliyoruz?</li>
+    <li><b>"Otel hem dolu hem yer var; bu çelişki."</b> → <i>"'Dolu' sonlu bir otelde ne demek, sonsuz bir otelde ne demek?"</i> Sonsuzlukta sezgilerimiz şaşar.</li>
+    <li><b>"O zaman her sonsuz eşittir."</b> → Bilgi notu (yalnızca sorulursa): Matematikte bazı sonsuzlar ötekilerden büyüktür (Cantor). Örneğin 0 ile 1 arasındaki bütün ondalık sayılar bu otelin odalarına sığmaz. Bir cümleyle söyle, ayrıntıya girme.</li>
+    <li><b>"Herkes oda değiştirmeyi bitiremez ki, sonsuz zaman sürer."</b> → Çok iyi bir itiraz. <i>"Herkes aynı anda geçse?"</i> diye sor, sonra açık bırak.</li>
+  </ul>
+</div>
+
+<!-- ADIM 6 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">6</span><h2>Kendi hayatına taşı</h2><span class="sure">15 dk</span></div>
+  <p>Aşağıdakilerden <b>ikisini</b> seç. Önce ikililer 4 dakika konuşsun, sonra çemberde paylaşılsın. Çemberde herkesin konuşması gerekmez; arkadaşının söylediğini aktarmak da olur.</p>
+  <ol style="list-style-type: lower-alpha">
+    <li>Metuşelah, robotun ne bulacağını hiç öğrenemeyeceğini bile bile onu gönderiyor. <b>Sonucunu hiç göremeyeceğin bir şeyi yapar mıydın? Hangisini?</b></li>
+    <li><b>Sonsuz zamanın olsaydı bir şeyi ertelememek için bir sebebin kalır mıydı?</b> Bir şeyin bitiyor olması onu daha değerli yapar mı?</li>
+    <li><b>Kendi sınırlarını nasıl öğrenirsin: deneyerek mi, düşünerek mi?</b> Hiç denemeden "ben bunu yapamam" dediğin bir şey oldu mu?</li>
+    <li>Biri sana "İki durumda da ben haklıyım" diye bir sav kurarsa <b>açığını nasıl bulursun?</b> Lucretius'a ne yaptıysak onu yapabilir miyiz?</li>
+  </ol>
+  <div class="tikanirsa"><b>Tıkanırsa:</b> Önce kendi örneğini kısaca ver. Örneğin dikip gölgesinde oturamayacağın bir ağaç ya da cevabını bilmediğin halde sorduğun bir soru. Sonra sözü bırak.</div>
+</div>
+
+<!-- ADIM 7 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">7</span><h2>Kapanış <span class="yeni">yeni</span></h2><span class="sure">5 dk</span></div>
+  <p class="mlz">Malzeme: kişi başı yarım A4, kalem</p>
+  <p class="etiket">a) Çizgiye dönüş (3 dk, sözlü)</p>
+  <p class="soyle">"İlk baştaki çizgiye dönelim. Zaman sonlu mu, sonsuz mu? Şimdi nerede durursunuz?"</p>
+  <ul>
+    <li>Yeri değişenler tek cümleyle nedenini söyler: <i>"Şunu duyunca kaydım: …"</i></li>
+    <li>Yeri değişmeyenlere bir soru: <i>"Seni en çok kim zorladı?"</i></li>
+  </ul>
+  <p class="etiket">b) Robota not (2 dk, yazılı)</p>
+  <p class="soyle">"Robot yola çıkmadan cebine bir not koyabilseydiniz ne yazardınız? Soru değil, robota bir mesaj."</p>
+  <ul>
+    <li>Ad yazmak serbest. Notları topla.</li>
+    <li>Bu notlar Cumartesi'ki çalışma paylaşımının malzemesi olur: okunur, gruplanır, üzerine konuşulur.</li>
+  </ul>
+</div>
+
+<!-- KARTLAR -->
+<section class="kartlar">
+  <p class="label">Kes ve kullan · Adım 1 ve 4 · Yön kartları</p>
+  <div class="kart-izgara">
+    <div class="k yon buyuk"><div>SONLU</div></div>
+    <div class="k yon buyuk"><div>SONSUZ</div></div>
+    <div class="k yon buyuk"><div>BAKARAK<br>öğrenilir</div></div>
+    <div class="k yon buyuk"><div>DÜŞÜNEREK<br>öğrenilir</div></div>
+  </div>
+</section>
+<section class="kartlar">
+  <p class="label">Kes ve kullan · Adım 4 · Cümle kartları</p>
+  <div class="kart-izgara">
+    <div class="k"><div>6 × 8 = 48</div></div>
+    <div class="k"><div>Yarın yağmur yağacak.</div></div>
+    <div class="k"><div>Evren sonsuzdur.</div></div>
+    <div class="k"><div>Hiçbir şey sonsuzdan büyük olamaz.</div></div>
+    <div class="k"><div>Her olayın bir sebebi vardır.</div></div>
+    <div class="k"><div>Arkadaşım bana yalan söylemedi.</div></div>
+    <div class="k"><div>İyi bir hayat mutlu bir hayattır.</div></div>
+    <div class="k" style="color:#4C584F;font-weight:400;font-size:12pt">(Boş kart: öğrencilerden gelen bir cümle)</div>
+  </div>
+</section>
+
+</body>
+</html>
