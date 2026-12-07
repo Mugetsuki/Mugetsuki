@@ -1,0 +1,14 @@
+Skyra Astro · "Tarota nasıl soru sorulur?" seslendirme metni
+ElevenLabs: Model Eleven v3, ses "Melek - Dynamic, Energetic and Soft" (Tarot 101'deki ses). Stability: Natural.
+Her satırı AYRI üret ve 01.mp3 ... 10.mp3 diye indir. Köşeli parantez içindeki saniye, satırın sığması gereken süre; yazma.
+
+01 [4,4 sn]  Tarottan net cevap mı istiyorsun? Önce doğru soruyu sor.
+02 [4,7 sn]  Önce şunu bil: kartlar, sorduğun kadar net konuşur. Belirsiz soru, belirsiz cevap.
+03 [5,7 sn]  Birinci hata: evet-hayır soruları. "Beni seviyor mu?" değil, "Bu ilişkide neye dikkat etmeliyim?"
+04 [5,7 sn]  İkinci hata: başkasının aklını okumak. "O ne düşünüyor?" değil, "Benim görmediğim ne var?"
+05 [5,6 sn]  Üçüncü hata: kesin tarih istemek. Tarot aslında takvim değil; zamanı senin adımların belirler.
+06 [5,5 sn]  Dördüncü hata: çok geniş sormak. Konu ve zaman aralığı ver, cevap netleşsin.
+07 [5,5 sn]  Altın formül: nasıl, ne, neye diye başla. Odak sende, konu ve zaman net, tek bir soru.
+08 [5,1 sn]  Bu kalıpları kaydet, lazım olur. Boşluğa kendi konunu yaz: aşk, iş, para, aile.
+09 [4,0 sn]  Sen tarota en son ne sordun? Yorumlara yaz, birlikte çevirelim.
+10 [3,3 sn]  Daha fazlası için Skyra Astro'yu takip et.
