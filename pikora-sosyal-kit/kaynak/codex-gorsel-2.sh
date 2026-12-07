@@ -29,9 +29,11 @@ ISTEM[14]="Zemin sarı-hardal pastel. Üst panel yazısı harfi harfine: 'Bizim 
 [ $# -gt 0 ] && SIRA="$*" || SIRA="7 8 9 10 11 12 13 14"
 for n in $SIRA; do
   cikti="$(codex-sor --klasor "$HEDEF_WIN" "$ORTAK ${ISTEM[$n]}" 2>&1)"
-  yol="$(printf '%s' "$cikti" | grep -o '/C:/Users/[^>)]*generated_images/[^>)]*\.png' | tail -1)"
-  if [ -n "$yol" ] && [ -f "/mnt/c${yol#/C:}" ]; then
-    cp "/mnt/c${yol#/C:}" "$HEDEF/${AD[$n]}.png" && echo "TAMAM $n ${AD[$n]}.png"
+  # Codex yolu /C:/..., C:\... ya da backtick içinde verebiliyor; exec kimliğinden bul.
+  kimlik="$(printf '%s' "$cikti" | grep -oE 'exec-[0-9a-f-]{36}\.png' | tail -1)"
+  yol=""; [ -n "$kimlik" ] && yol="$(find "/mnt/c/Users/YAKIN EVREN/.codex/generated_images" -name "$kimlik" | head -1)"
+  if [ -n "$yol" ] && [ -f "$yol" ]; then
+    cp "$yol" "$HEDEF/${AD[$n]}.png" && echo "TAMAM $n ${AD[$n]}.png"
   else
     echo "OLMADI $n: $(printf '%s' "$cikti" | tail -c 400)"
   fi

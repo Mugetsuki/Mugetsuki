@@ -75,7 +75,27 @@ Tema: müşterimiz doğrudan kedi ve köpeklermiş gibi. Hayvan bize yazar, Piko
 - Yeni yazışma eklemek: `kaynak/patiden.html` içindeki listeye bir blok ekle, `bash pikora-sosyal-kit/kaynak/uret.sh patiden` çalıştır.
 
 ## 8. "Bizim gördüğümüz / Onun gördüğü" (`8-bizim-gordugumuz/`)
-Kurucunun dizisinin Pikora'ya bağlanan beş sürümü için hazır istemler: `istemler.md`. Görseller yapay zeka görsel aracıyla üretilecek.
+Kurucunun dizisinin Pikora sürümleri; 14 görsel, hepsi Codex'in görsel aracıyla üretildi (1080×1350'ye yakın dikey, gönderi olarak paylaşılır).
+
+| Dosya | Bizim gördüğümüz → Onun gördüğü |
+|---|---|
+| `ornek-1-bandana` | El örgüsü bir bandana → Süper kahraman pelerini |
+| `ornek-2-yumak` | Bir yumak ip → Yakalanması gereken dev bir av (açıklamaya gözetim uyarısı ekle) |
+| `ornek-3-kutu` | Sipariş kutusu → Beş yıldızlı saray |
+| `ornek-4-papyon` | Papyonlu bir kolye → Kırmızı halı davetiyesi |
+| `ornek-5-pay` | Bir kolye → Barınaktaki dostlara bir kap mama |
+| `ornek-6-ip` | Uzun bırakılmış bir ip → Tam bana göre dikilmiş |
+| `ornek-7-gece-hilali` | Hilalli bir bandana → Gece nöbetçisi üniforması |
+| `ornek-8-portakal` | Portakallı bir bandana → Yaz tatili bileti |
+| `ornek-9-balik` | Balıklı bir bandana → Hayatının avı |
+| `ornek-10-kargo` | Kargo paketi → Adına gelmiş kraliyet hediyesi |
+| `ornek-11-sepet` | Örgü sepeti → Dünyanın en rahat yatağı (açıklamaya gözetim uyarısı ekle) |
+| `ornek-12-telefon` | İnsanının telefonu → Sipariş merkezi |
+| `ornek-13-madalya` | Çiçekli bir kolye → Birincilik madalyası |
+| `ornek-14-serif` | Güneşli bir bandana → Mahallenin şerif rozeti |
+
+- Ürünler gerçeğiyle birebir değil (püskül, çiçek sayısı Codex'in yorumu); paylaşmadan önce gerçek ürünle karşılaştır.
+- Yeni görsel: `kaynak/codex-gorsel-2.sh` içine `AD[n]`/`ISTEM[n]` ekle, `bash pikora-sosyal-kit/kaynak/codex-gorsel-2.sh <n>` (görsel başına ~2 dk). Eski istem taslakları: `istemler.md`.
 
 ## Yazarken dikkat
 - Destek cümlesi her yerde aynı: "Ürün giderleri düşülünce kalanın %10'u barınaktaki hayvanlara ayrılır." "Satışın %10'u", "bağış yapıyoruz", "hayat kurtar" denmez.
