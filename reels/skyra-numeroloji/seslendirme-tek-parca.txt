@@ -1,0 +1,17 @@
+Kendi sayını hesaplamak ister misin? Tek ihtiyacın doğum tarihin. Üç kolay adım.
+
+Önce şunu bil: yaşam yolu sayısı, doğum tarihinden gelen ana sayın. Karakterini, yeteneklerini ve hayat dersini anlatır.
+
+Birinci adım: doğum tarihini rakam rakam yaz. Örneğin on dört Temmuz, bin dokuz yüz doksan beş.
+
+İkinci adım: hepsini topla. Bir, dört, sıfır, yedi, bir, dokuz, dokuz, beş. Toplam otuz altı. Sıfırları da atlama.
+
+Üçüncü adım: tek haneye indir. Üç artı altı, dokuz. Yaşam yolu sayın dokuz. Toplam hâlâ iki haneliyse, tek hane kalana kadar toplamaya devam et.
+
+Dikkat! Toplam on bir, yirmi iki ya da otuz üç çıkarsa indirme. Bunlar usta sayılar, olduğu gibi kalır.
+
+Peki sayın ne anlatıyor? Bir lider, iki diplomat, üç yaratıcı. Dört inşaatçı, beş özgür ruh, altı koruyucu. Yedi bilge, sekiz güç, dokuz hümanist. Bu tabloyu kaydet, lazım olur.
+
+Senin sayın kaç çıktı? Yorumlara yaz, birlikte konuşalım.
+
+Daha fazlası için Skyra Astro'yu takip et.
