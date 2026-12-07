@@ -31,6 +31,6 @@ Araç: Windows ffmpeg 9 (`makine/tuzaklar.md`). Teslim klasörü: kaynak klasör
 Telifli şarkı dosyaya gömülmez. Ya telifsiz altlık kullanılır ya da video sessiz/altlıklı teslim edilir ve trend şarkı Instagram içinden eklenir.
 
 ## Kim ne yapar (2026-12-07 kuralı)
-- **Gemini** (`gemini-sor --model gemini-4-neon-medium`): ham videoyu izler. En iyi anları zaman koduyla listeler, konuşmayı Türkçe döker (altyazı taslağı), güncel trend ses/format araştırması yapar.
+- **Gemini** (`gemini-sor --klasor <video klasörü>`, varsayılan Gemini 4 Neon; yerel mp4/mp3 izleyip dinler): ham videoyu izler. En iyi anları zaman koduyla listeler, konuşmayı Türkçe döker (altyazı taslağı), güncel trend ses/format araştırması yapar.
 - **Codex** (`codex-sor`): kapak görseli (thumbnail), videoda eksik kalan ara görseller (ör. Pikora 3B karikatür tarzı), ikinci göz kontrolü.
 - **Claude**: kurgu planı, ffmpeg ile kesim, ses, altyazı, marka yazıları; sonucu kontrol eder ve teslim eder. Teslimde kimin ne yaptığı yazılır.
