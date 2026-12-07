@@ -13,6 +13,28 @@ def dur(p):
     out = subprocess.check_output([FF + "ffprobe.exe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", win(p)], text=True)
     return float(out)
 
+def duraklama_kisalt(giris, cikis, tut=0.14, esik=200):
+    """10 ms RMS < esik (16 bit, ~-44 dB) olan ve tut+0.06 sn'den uzun duraklamaları tut sn'ye indirir."""
+    import array, math
+    raw = subprocess.run([FF + "ffmpeg.exe", "-v", "error", "-i", win(giris), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    a = array.array("h", raw); w = 80
+    rms = [math.sqrt(sum(x * x for x in a[k:k + w]) / w) for k in range(0, len(a) - w, w)]
+    segs, cur, k, n = [], 0.0, 0, len(rms)
+    while k < n:
+        if rms[k] < esik:
+            j = k
+            while j < n and rms[j] < esik: j += 1
+            if (j - k) / 100 > tut + 0.06 and k > 0 and j < n:
+                segs.append((cur, k / 100 + tut / 2)); cur = j / 100 - tut / 2
+            k = j
+        else: k += 1
+    segs.append((cur, len(a) / 8000))
+    f = "".join(f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS[p{q}];" for q, (s, e) in enumerate(segs))
+    f += "".join(f"[p{q}]" for q in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[o]"
+    subprocess.run([FF + "ffmpeg.exe", "-v", "error", "-y", "-i", win(giris), "-filter_complex", f, "-map", "[o]", win(cikis)], check=True)
+    return dur(cikis)
+
 CFG = json.load(open(f"{W}/kurgu.json"))
 SLOTS = [tuple(x) for x in CFG["slots"]]   # sahne başına seslendirme penceresi (sn)
 GECIS = CFG["gecis"]                       # sahne geçişleri: whoosh
@@ -31,6 +53,16 @@ for i, (s, e) in enumerate(SLOTS, 1):
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
         "-ar", "44100", "-ac", "2", win(kirp)], check=True)
     d = dur(kirp); slot = e - s
+    if d > slot:
+        # önce cümle içindeki uzun duraklamaları kısalt (hızlandırmadan daha doğal).
+        # Not: ffmpeg silenceremove stop_silence ElevenLabs dosyasında hiç kısaltmadı; elle kesiyoruz.
+        kisa = f"{W}/_s{i:02d}.wav"
+        d0 = d
+        for tut in (0.45, 0.38, 0.32, 0.26, 0.2, 0.14):   # sığan en uzun duraklama payı
+            d = duraklama_kisalt(kirp, kisa, tut=tut)
+            if d <= slot: break
+        kirp = kisa
+        rapor.append(f"{i:02d}: duraklamalar {tut} sn kısaltıldı {d0:.2f} -> {d:.2f} sn")
     tempo = max(1.0, d / slot)
     if tempo > 1.12:
         rapor.append(f"{i:02d}: {d:.2f} sn, pencere {slot:.2f} sn -> %{(tempo-1)*100:.0f} hızlandırma gerekir (sınır %12), satırı kısalt")
