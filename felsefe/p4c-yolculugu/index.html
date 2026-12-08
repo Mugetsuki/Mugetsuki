@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4C Yolculuğu</title>
+<meta name="claude:search" content="Kişisel bir P4C (Çocuklar için Felsefe) kolaylaştırıcı eğitim takipçisi. Kişi sıradaki günlük görevi görür, tamamladığında işaretler, not yazar ve 12 haftalık ilerlemesini bir sandalye çemberinde izler. Alışkanlık takipçisi ve kurs ilerleme uygulaması gibi çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, cesaret veren bir koç; suçlamayan, "sıradaki adım" diyen.
+   IDEA: soruşturma çemberi: 12 sandalye = 12 hafta, oturdukça dolan bir halka.
+   PICTURE: üstte büyük çember, ortasında yüzde; yanında sıradaki görev kartı.
+   COLOUR and TYPE: koyu orman yeşili zemin, krem metin, sarı vurgu, turuncu tek kıvılcım; Literata başlık, Albert Sans metin.
+   LAYOUT: üstte çember + bugün kartı, altında hafta seçici ve haftanın görev listesi. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F6F3E4,#172019);--panel:light-dark(#FFFFFF,#202B23);--ink:light-dark(#1D2620,#F3EEC8);
+ --muted:light-dark(#5A665D,#B9B596);--line:light-dark(#DDD7BC,#34423A);--yellow:#FFD85F;--orange:#F47A3C;
+ --deep:#202B23;--seat:light-dark(#E6E0C4,#2C3930)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+header h1{font-size:clamp(30px,4vw,44px)}
+.muted{color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:stretch}
+.circle{background:var(--deep);color:#F3EEC8;border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fig{position:relative;width:100%;max-width:340px;aspect-ratio:1}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.stats b{font-size:22px;display:block;color:var(--yellow);font-weight:800}
+.today{background:var(--yellow);color:var(--deep);border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:12px}
+.today .lbl{font-weight:800;font-size:14px}
+.today h2{font-size:clamp(26px,3.2vw,36px)}
+.today p{margin:0;font-size:17px}
+.links{display:flex;flex-direction:column;gap:6px}
+.links a{color:var(--deep);font-weight:600}
+button{font:inherit;cursor:pointer;border-radius:14px;min-height:44px;padding:10px 18px;border:2px solid transparent}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.go{background:var(--deep);color:#F3EEC8;font-weight:800;font-size:17px;align-self:flex-start}
+.go:hover{background:#000}
+.done-all{font-size:18px}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding:22px 0 10px;scroll-snap-type:x mandatory}
+.wk{flex:none;scroll-snap-align:start;background:var(--panel);color:var(--ink);border:2px solid var(--line);min-width:58px;font-weight:700}
+.wk.on{border-color:var(--ink)}
+.wk.full{background:var(--yellow);color:var(--deep);border-color:var(--yellow)}
+.wk small{display:block;font-weight:400;font-size:12px}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,26px)}
+.week h3{font-size:24px;margin-bottom:4px}
+.mod{font-size:14px;color:var(--muted);margin-bottom:14px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.chk{width:44px;height:44px;padding:0;border:2px solid var(--muted);background:transparent;border-radius:50%;display:grid;place-items:center}
+.chk svg{width:22px;height:22px;opacity:0}
+.task.ok .chk{background:var(--yellow);border-color:var(--yellow)}
+.task.ok .chk svg{opacity:1}
+.task .day{font-size:13px;font-weight:800;color:var(--muted)}
+.task .t{font-weight:700;font-size:17px}
+.task.ok .t{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+.task p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.task .links a{color:var(--ink)}
+.note{margin-top:8px}
+.note summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px}
+textarea{width:100%;min-height:80px;font:16px/1.5 inherit;font-family:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.when{font-size:13px;color:var(--muted)}
+.empty{padding:20px 0;color:var(--muted)}
+.save{font-size:13px;color:var(--muted);min-height:20px;margin-top:10px}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--ink)}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.fig{max-width:260px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>P4C Yolculuğu</h1>
+    <span class="muted" id="hello">12 haftada iyi bir kolaylaştırıcı</span>
+  </header>
+
+  <section class="top">
+    <div class="circle">
+      <div class="fig"><svg id="ring" viewBox="0 0 300 300" role="img" aria-label="İlerleme çemberi"></svg></div>
+      <div class="stats">
+        <div><b id="sDone">0</b>görev</div>
+        <div><b id="sStreak">0</b>gün seri</div>
+        <div><b id="sWeek">1</b>hafta</div>
+      </div>
+    </div>
+    <div class="today" id="today"></div>
+  </section>
+
+  <nav class="weeks" id="weeks" aria-label="Haftalar"></nav>
+  <section class="week" id="week"></section>
+  <div class="save" id="save"></div>
+
+  <footer>
+    Gözlem formu ve programın ayrıntısı: <a href="https://claude.ai/artifact/7BU3EJzTzp3wvdfryYdyNZ">P4C Kolaylaştırıcı Programı</a>.
+    Perşembe antrenmanı için Claude'a "Perşembe antrenmanı" yazman yeterli.
+  </footer>
+</div>
+
+<script>
+{
+const WEEKS=[
+ {t:"Soruşturma topluluğu nedir?",m:"Modül 1 · Temel"},
+ {t:"Oturumun adımları ve uyaran seçimi",m:"Modül 1 · Temel"},
+ {t:"Felsefi soru: üretmek, ayırmak, oylamak",m:"Modül 1 · Temel"},
+ {t:"Geri durmak: kolaylaştırıcının duruşu",m:"Modül 1 · Temel"},
+ {t:"Gerekçe ve \"eğer\"",m:"Modül 2 · Derinleştirme"},
+ {t:"Varsayım ve karşı örnek",m:"Modül 2 · Derinleştirme"},
+ {t:"Kavram çalışması",m:"Modül 2 · Derinleştirme"},
+ {t:"Grup dinamikleri, herkesi içine almak",m:"Modül 2 · Derinleştirme"},
+ {t:"Kendi uyaranını yazmak",m:"Modül 3 · Ustalaşma"},
+ {t:"Hikâye ve düşünce deneyiyle oturum",m:"Modül 3 · Ustalaşma"},
+ {t:"Kapanış ve değerlendirme",m:"Modül 3 · Ustalaşma"},
+ {t:"Bitirme: iki kayıtlı oturum",m:"Modül 3 · Ustalaşma"}];
+const DAYS=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Hafta sonu","Pazar akşamı"];
+const TASKS={1:[
+ {t:"Okuma: Felsefe Makinesi, Giriş ve 1. Bölüm",d:"s. 21–40. Bitince 3 cümle yaz: kolaylaştırıcı ne yapar, ne yapmaz, seni en çok ne şaşırttı."},
+ {t:"İzleme: 3 video + gözlem formu",d:"2. videoyu iki kez izle, ikincisinde formu doldur. Altyazı > Otomatik çevir > Türkçe.",l:[
+   ["What is Philosophy for Children? (3:31)","https://www.youtube.com/watch?v=eMviXkkd-T4"],
+   ["P4C with 10 year olds (4:46), gerçek oturum","https://www.youtube.com/watch?v=CkeEjZVaEqk"],
+   ["Philosophy Club (25:09)","https://www.youtube.com/watch?v=DAqeQYfrLNs"]]},
+ {t:"Alan bilgisi: olgusal, kavramsal, felsefi soru",d:"Claude'dan 20 soru iste, üç gruba ayır. Sonra Filozof Çocuk'tan bir bölümün sorularını da ayır."},
+ {t:"Antrenman: 20 dakika kolaylaştır",d:"Claude'a \"Perşembe antrenmanı\" yaz. Kural: fikir yok, yalnızca \"Ne demek istiyorsun?\", \"Neden?\", \"Kim katılmıyor?\""},
+ {t:"Hafta sonu hedefini seç",d:"Örnek: \"En az 3 kez 'Kim katılmıyor?' diyeceğim, kendi fikrimi söylemeyeceğim.\" Hedefini notuna yaz."},
+ {t:"Atölye + ses kaydı",d:"Atölyeni yap, telefonla ses kaydı al (Akademi ve veli onayıyla)."},
+ {t:"Değerlendirme",d:"Kaydı Claude'a ver, Gemini dinleyip puanlasın. 4 soru: Ne kadarını ben yönettim? Nerede öğretmen rolüne kaydım? Hangi kavram çıktı? Kim hiç konuşmadı?"}]};
+const TOTAL=WEEKS.length*7;
+const KEY="p4c-yolculugu-v1";
+let S={done:{},notes:{},days:[]};
+let cur=1,db=null,ref=null,writing=false,pending=false,ready=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmt=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})};
+
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&v.done)S=v}catch(e){}}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!db||!ready){$("save").textContent="Bu cihazda kaydedildi.";return}
+  if(writing){pending=true;return}
+  writing=true;$("save").textContent="Kaydediliyor…";
+  ref.set(JSON.parse(JSON.stringify(S))).then(()=>{$("save").textContent="Kaydedildi."}).catch(()=>{$("save").textContent="Kaydedilemedi; bu cihazda duruyor."}).finally(()=>{writing=false;if(pending){pending=false;persist()}});
+}
+function streak(){
+  const set=new Set(S.days);let n=0;const d=new Date();
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}
+  return n;
+}
+function next(){
+  for(let w=1;w<=WEEKS.length;w++){const ts=TASKS[w];if(!ts)return{w,i:-1};for(let i=0;i<ts.length;i++)if(!S.done[w+"-"+i])return{w,i}}
+  return null;
+}
+function ring(){
+  const cx=150,cy=150,R=112,n=WEEKS.length;let h="";
+  const doneCount=Object.keys(S.done).length,pct=Math.round(doneCount/TOTAL*100);
+  h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#34423A" stroke-width="2" stroke-dasharray="3 7"/>`;
+  for(let w=1;w<=n;w++){
+    const a=(w-1)/n*Math.PI*2-Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+    const k=[0,1,2,3,4,5,6].filter(i=>S.done[w+"-"+i]).length,f=k/7;
+    const deg=(a*180/Math.PI)+90;
+    h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})">
+      <rect x="-15" y="-4" width="30" height="20" rx="5" fill="#2C3930"/>
+      <rect x="-15" y="${(16-20*f).toFixed(1)}" width="30" height="${(20*f).toFixed(1)}" rx="5" fill="#FFD85F"/>
+      <rect x="-15" y="-13" width="30" height="7" rx="3" fill="${f>=1?"#FFD85F":f>0?"#C9A93F":"#3A4A3F"}"/>
+    </g>
+    <text x="${(cx+(R-40)*Math.cos(a)).toFixed(1)}" y="${(cy+(R-40)*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" font-size="12" fill="${w===cur?"#FFD85F":"#8E9A8F"}" font-weight="700">${w}</text>`;
+  }
+  h+=`<text x="150" y="150" text-anchor="middle" font-family="Literata,serif" font-size="52" font-weight="600" fill="#F3EEC8">%${pct}</text>
+      <text x="150" y="176" text-anchor="middle" font-size="13" fill="#B9B596">${doneCount} / ${TOTAL} görev</text>`;
+  $("ring").innerHTML=h;
+  $("sDone").textContent=doneCount;$("sStreak").textContent=streak();
+  const nx=next();$("sWeek").textContent=nx?nx.w:12;
+}
+function todayCard(){
+  const nx=next();const el=$("today");
+  if(!nx){el.innerHTML=`<span class="lbl">Tamamlandı</span><h2>12 haftanın hepsi bitti.</h2><p>Bitirme değerlendirmen için Claude'a yaz.</p>`;return}
+  if(nx.i<0){el.innerHTML=`<span class="lbl">Hafta ${nx.w} · ${esc(WEEKS[nx.w-1].t)}</span><h2>Bu haftanın görevleri hazırlanıyor.</h2><p>Claude'a "${nx.w}. haftayı ekle" yazman yeterli.</p>`;return}
+  const t=TASKS[nx.w][nx.i];
+  const doneToday=S.days.includes(today());
+  el.innerHTML=`<span class="lbl">Sıradaki · Hafta ${nx.w}, ${DAYS[nx.i]}</span>
+    <h2>${esc(t.t)}</h2><p>${esc(t.d)}</p>
+    ${t.l?`<div class="links">${t.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>`:""}
+    <button class="go" id="goBtn">Tamamladım</button>
+    <span style="font-size:14px">${doneToday?"Bugün bir adım attın. Devam etmek istersen sıradaki burada.":"Takvim yok, geride kalmak yok: sıradaki adım her zaman bu."}</span>`;
+  $("goBtn").onclick=()=>toggle(nx.w,nx.i,true);
+}
+function weeksNav(){
+  $("weeks").innerHTML=WEEKS.map((w,i)=>{const n=i+1,k=[0,1,2,3,4,5,6].filter(j=>S.done[n+"-"+j]).length;
+    return `<button class="wk${n===cur?" on":""}${k===7?" full":""}" data-w="${n}" aria-pressed="${n===cur}">${n}<small>${k}/7</small></button>`}).join("");
+  $("weeks").querySelectorAll(".wk").forEach(b=>b.onclick=()=>{cur=+b.dataset.w;render()});
+}
+function weekView(){
+  const w=WEEKS[cur-1],ts=TASKS[cur];
+  let h=`<h3>Hafta ${cur}: ${esc(w.t)}</h3><div class="mod">${esc(w.m)}</div>`;
+  if(!ts){$("week").innerHTML=h+`<div class="empty">Bu haftanın görevleri Hafta 1 onaylandıktan sonra eklenecek.</div>`;return}
+  h+=ts.map((t,i)=>{const k=cur+"-"+i,ok=S.done[k];
+    return `<div class="task${ok?" ok":""}">
+      <button class="chk" data-k="${k}" aria-pressed="${!!ok}" aria-label="${esc(t.t)}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#202B23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div><div class="day">${DAYS[i]}${ok?` · <span class="when">${fmt(ok)}</span>`:""}</div>
+        <div class="t">${esc(t.t)}</div><p>${esc(t.d)}</p>
+        ${t.l?`<div class="links">${t.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>`:""}
+        <details class="note"${S.notes[k]?" open":""}><summary>${S.notes[k]?"Notun":"Not ekle"}</summary>
+          <textarea data-n="${k}" placeholder="Okuma notu, hedef, gözlem…">${esc(S.notes[k]||"")}</textarea></details>
+      </div></div>`}).join("");
+  $("week").innerHTML=h;
+  $("week").querySelectorAll(".chk").forEach(b=>b.onclick=()=>{const [w,i]=b.dataset.k.split("-").map(Number);toggle(w,i,!S.done[b.dataset.k])});
+  let tm;$("week").querySelectorAll("textarea").forEach(a=>a.oninput=()=>{const v=a.value;if(v.trim())S.notes[a.dataset.n]=v;else delete S.notes[a.dataset.n];clearTimeout(tm);tm=setTimeout(persist,800)});
+}
+function toggle(w,i,on){
+  const k=w+"-"+i;
+  if(on){S.done[k]=today();if(!S.days.includes(today()))S.days.push(today())}
+  else delete S.done[k];
+  if(on&&cur!==w)cur=w;
+  persist();render();
+  if(on){const r=$("ring");r.classList.remove("pop");void r.getBoundingClientRect();r.classList.add("pop")}
+}
+function render(){ring();todayCard();weeksNav();weekView()}
+
+load();const nx0=next();if(nx0)cur=nx0.w;render();
+
+(async()=>{
+  try{
+    db=await claude.use("db");if(!db)return;
+    ref=db.doc("ilerleme/durum");
+    const t=setTimeout(()=>{$("save").textContent="Bulut kaydına ulaşılamadı; bu cihazda kaydediliyor."},10000);
+    const snap=await ref.get();clearTimeout(t);
+    if(snap.exists){const v=snap.data();if(v&&v.done){S={done:{...v.done},notes:{...(v.notes||{})},days:[...(v.days||[])]};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+    ready=true;
+    if(!snap.exists&&Object.keys(S.done).length)persist();
+    const n=next();if(n)cur=n.w;render();
+  }catch(e){$("save").textContent="Bulut kaydı açılmadı; bu cihazda kaydediliyor."}
+})();
+}
+</script>
+</body>
+</html>
