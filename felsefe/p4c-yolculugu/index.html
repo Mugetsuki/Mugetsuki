@@ -99,7 +99,7 @@ footer a{color:var(--ink)}
 
   <footer>
     Gözlem formu ve programın ayrıntısı: <a href="https://claude.ai/artifact/7BU3EJzTzp3wvdfryYdyNZ">P4C Kolaylaştırıcı Programı</a>.
-    Perşembe antrenmanı için Claude'a "Perşembe antrenmanı" yazman yeterli.
+    Antrenman günü Claude'a "Antrenman" yazman yeterli. Gün sırası takvime bağlı değil: hangi gün başlarsan 1. gün odur; hafta sonu gelince atölye görevi kendiliğinden öne geçer.
   </footer>
 </div>
 
@@ -118,7 +118,7 @@ const WEEKS=[
  {t:"Hikâye ve düşünce deneyiyle oturum",m:"Modül 3 · Ustalaşma"},
  {t:"Kapanış ve değerlendirme",m:"Modül 3 · Ustalaşma"},
  {t:"Bitirme: iki kayıtlı oturum",m:"Modül 3 · Ustalaşma"}];
-const DAYS=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Hafta sonu","Pazar akşamı"];
+const DAYS=["1. gün","2. gün","3. gün","4. gün","5. gün","Hafta sonu atölyesi","Atölyeden sonra"];
 const TASKS={1:[
  {t:"Okuma: Felsefe Makinesi, Giriş ve 1. Bölüm",d:"s. 21–40. Bitince 3 cümle yaz: kolaylaştırıcı ne yapar, ne yapmaz, seni en çok ne şaşırttı."},
  {t:"İzleme: 3 video + gözlem formu",d:"2. videoyu iki kez izle, ikincisinde formu doldur. Altyazı > Otomatik çevir > Türkçe.",l:[
@@ -126,7 +126,7 @@ const TASKS={1:[
    ["P4C with 10 year olds (4:46), gerçek oturum","https://www.youtube.com/watch?v=CkeEjZVaEqk"],
    ["Philosophy Club (25:09)","https://www.youtube.com/watch?v=DAqeQYfrLNs"]]},
  {t:"Alan bilgisi: olgusal, kavramsal, felsefi soru",d:"Claude'dan 20 soru iste, üç gruba ayır. Sonra Filozof Çocuk'tan bir bölümün sorularını da ayır."},
- {t:"Antrenman: 20 dakika kolaylaştır",d:"Claude'a \"Perşembe antrenmanı\" yaz. Kural: fikir yok, yalnızca \"Ne demek istiyorsun?\", \"Neden?\", \"Kim katılmıyor?\""},
+ {t:"Antrenman: 20 dakika kolaylaştır",d:"Claude'a \"Antrenman\" yaz. Kural: fikir yok, yalnızca \"Ne demek istiyorsun?\", \"Neden?\", \"Kim katılmıyor?\""},
  {t:"Hafta sonu hedefini seç",d:"Örnek: \"En az 3 kez 'Kim katılmıyor?' diyeceğim, kendi fikrimi söylemeyeceğim.\" Hedefini notuna yaz."},
  {t:"Atölye + ses kaydı",d:"Atölyeni yap, telefonla ses kaydı al (Akademi ve veli onayıyla)."},
  {t:"Değerlendirme",d:"Kaydı Claude'a ver, Gemini dinleyip puanlasın. 4 soru: Ne kadarını ben yönettim? Nerede öğretmen rolüne kaydım? Hangi kavram çıktı? Kim hiç konuşmadı?"}]};
@@ -154,6 +154,8 @@ function streak(){
   return n;
 }
 function next(){
+  const wd=new Date().getDay();
+  if(wd===0||wd===6){for(let w=1;w<=WEEKS.length;w++){const ts=TASKS[w];if(!ts)break;if(ts.some((_,i)=>!S.done[w+"-"+i])){if(!S.done[w+"-5"])return{w,i:5};break}}}
   for(let w=1;w<=WEEKS.length;w++){const ts=TASKS[w];if(!ts)return{w,i:-1};for(let i=0;i<ts.length;i++)if(!S.done[w+"-"+i])return{w,i}}
   return null;
 }
