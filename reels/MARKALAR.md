@@ -33,4 +33,5 @@ Telifli şarkı dosyaya gömülmez. Ya telifsiz altlık kullanılır ya da video
 ## Kim ne yapar (2026-12-07 kuralı)
 - **Gemini** (`gemini-sor --klasor <video klasörü>`, varsayılan Gemini 4 Neon; yerel mp4/mp3 izleyip dinler): ham videoyu izler. En iyi anları zaman koduyla listeler, konuşmayı Türkçe döker (altyazı taslağı), güncel trend ses/format araştırması yapar.
 - **Codex** (`codex-sor`): kapak görseli (thumbnail), videoda eksik kalan ara görseller (ör. Pikora 3B karikatür tarzı), ikinci göz kontrolü.
+- **Seslendirme (11 Aralık 2026'dan itibaren)**: Gemini ekler (Google AI Pro). ElevenLabs yalnızca kullanıcı özellikle isterse kullanılır. Videoyu Claude üretir/kurgular; `kurgu.py` ve miks zinciri ses kaynağından bağımsız, aynen kullanılır.
 - **Claude**: kurgu planı, ffmpeg ile kesim, ses, altyazı, marka yazıları; sonucu kontrol eder ve teslim eder. Teslimde kimin ne yaptığı yazılır.
