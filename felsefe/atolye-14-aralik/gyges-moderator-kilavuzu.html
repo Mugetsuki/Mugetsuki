@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Gyges'in Yüzüğü · Moderatör kılavuzu</title>
+<style>
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-400.ttf); font-weight: 400; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-600.ttf); font-weight: 600; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-700.ttf); font-weight: 700; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/AlbertSans-800.ttf); font-weight: 800; }
+@font-face { font-family: "Literata"; src: url(fonts/Literata-400.ttf); font-weight: 400; }
+@font-face { font-family: "Literata"; src: url(fonts/Literata-600.ttf); font-weight: 600; }
+
+:root { --koyu:#202B23; --krem:#F3EEC8; --sari:#FFD85F; --turuncu:#F47A3C;
+        --raised:#FAF7E3; --line:#D9D2A6; --muted:#4C584F; }
+@page { size: A4; margin: 13mm 14mm 14mm 14mm; background: var(--krem);
+        @bottom-right { content: counter(page); font-family: "Albert Sans"; font-size: 9pt; color: #4C584F; } }
+@page kartlar { margin: 10mm; @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { font-family: "Albert Sans", sans-serif; font-size: 9.8pt; line-height: 1.34; color: var(--koyu); }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-family: "Literata"; font-weight: 600; font-size: 25pt; line-height: 1.1; }
+h2 { font-family: "Literata"; font-weight: 600; font-size: 14pt; margin: 0 0 1.5mm; }
+.label { font-weight: 600; font-size: 8.5pt; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.alt { color: var(--muted); margin-top: 1.5mm; }
+
+.akis { width: 100%; border-collapse: collapse; margin-top: 6mm; }
+.akis th { text-align: left; font-size: 8.5pt; color: var(--muted); font-weight: 700; padding: 0 2mm 1.5mm; border-bottom: .4mm solid var(--koyu); }
+.akis td { padding: 2mm; border-bottom: .3mm solid var(--line); vertical-align: top; }
+.akis td.dk { font-weight: 800; white-space: nowrap; width: 15mm; }
+.akis td.ad { font-weight: 700; width: 52mm; }
+.akis tr.vurgu td { background: var(--sari); }
+
+.kutu { background: var(--raised); border: .35mm solid var(--line); border-radius: 4mm; padding: 3.5mm 4.5mm; margin-top: 5mm; }
+.kutu-sari { background: var(--sari); border-radius: 5mm; padding: 4mm 5mm; margin-top: 5mm; }
+
+.adim { margin-top: 5mm; }
+.adim-bas, .adim-bas + * { break-after: avoid; }
+.soyle, .tikanirsa, .tahta, li { break-inside: avoid; }
+.adim-bas { display: flex; align-items: baseline; gap: 3mm; border-bottom: .4mm solid var(--koyu); padding-bottom: 1.2mm; margin-bottom: 2mm; }
+.no { background: var(--koyu); color: var(--krem); font-weight: 800; border-radius: 99mm; padding: .5mm 2.6mm; font-size: 10pt; }
+.adim-bas h2 { margin: 0; flex: 1; }
+.sure { font-weight: 800; }
+.mlz { font-size: 9pt; color: var(--muted); margin-bottom: 1.5mm; }
+.soyle { font-family: "Literata"; font-size: 10.4pt; border-left: 1.2mm solid var(--sari); padding: .6mm 0 .6mm 3mm; margin: 1.8mm 0; }
+.etiket { font-weight: 700; margin-top: 2mm; }
+ul, ol { margin: .8mm 0 0; padding-left: 5mm; }
+li { margin: .5mm 0; }
+.tikanirsa { background: var(--raised); border: .35mm dashed #6E7A6F; border-radius: 3mm; padding: 2mm 3mm; margin-top: 2mm; }
+.tikanirsa b { font-weight: 800; }
+.tahta { font-family: "Literata"; background: #fff; border: .35mm solid var(--line); border-radius: 3mm; padding: 2.5mm 4mm; margin: 2mm 0; }
+.tahta ol { margin: 0; }
+.yeni { display: inline-block; background: var(--turuncu); color: var(--koyu); font-weight: 800; font-size: 8pt; border-radius: 99mm; padding: .3mm 2.2mm; vertical-align: 1mm; }
+
+.kartlar { page: kartlar; break-before: page; }
+.kart-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 4mm; }
+.k { min-width: 0; height: 66mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6mm; font-family: "Literata"; font-weight: 600; font-size: 17pt; line-height: 1.2; }
+.k.yon.buyuk { height: 130mm; font-size: 28pt; }
+.k.yon { background: var(--sari); font-family: "Albert Sans"; font-weight: 800; font-size: 19pt; }
+.serit { height: 24mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: space-between; padding: 0 8mm; font-family: "Literata"; font-size: 11pt; margin-bottom: 2mm; }
+.serit span { color: #4C584F; font-family: "Albert Sans"; font-size: 9pt; }
+</style>
+
+<body>
+
+<p class="label">Kaesu Akademi · Felsefe atölyesi · Lise (14–18)</p>
+<h1 style="margin-top:2mm">Gyges'in Yüzüğü</h1>
+<p class="alt">Moderatör kılavuzu · 90 dakika · Temalar: ahlak, görünmezlik, iyi olmanın nedeni</p>
+
+<table class="akis">
+  <tr><th>Süre</th><th>Adım</th><th>Ne oluyor</th></tr>
+  <tr><td class="dk">10 dk</td><td class="ad">1. Kimse görmeseydi</td><td>"Yanlış mı?" çizgisinde yer alma</td></tr>
+  <tr><td class="dk">10 dk</td><td class="ad">2. Hikâye ve Açık Soru</td><td>Gyges'in hikâyesi; ilk oylama</td></tr>
+  <tr><td class="dk">15 dk</td><td class="ad">3. İsimsiz kâğıtlar</td><td>"Yüzük bende olsaydı ilk…": isimsiz yazılır, karıştırılır, okunur</td></tr>
+  <tr><td class="dk">20 dk</td><td class="ad">4. Glaukon'un meydan okuması</td><td>İki yüzük, iki hayat: iyi görünen mi, iyi olan mı?</td></tr>
+  <tr><td class="dk">20 dk</td><td class="ad">5. Kendi hayatına taşı</td><td>İkililer, sonra çember</td></tr>
+  <tr class="vurgu"><td class="dk">15 dk</td><td class="ad">6. Kapanış: yüzüğü ne yaparsın?</td><td>Çizgiye dönüş; kâğıt yüzük üç kutudan birine</td></tr>
+</table>
+
+<div class="kutu-sari">
+  <p class="etiket" style="margin-top:0">Bu oturumda neyin peşindeyiz?</p>
+  <p>"Kimse görmese ne yapardın?" sorusunun eğlencesinden "Neden iyi olalım?" sorusuna inmek. Platon'un Glaukon'u adaletin yalnızca yakalanma korkusu olduğunu söyler. Öğrenciler bu iddiayı ciddiye alıp sınasın. Sen cevap vermezsin. Sen yalnızca "Neden?", "Bir örnek verir misin?" ve "Kim katılmıyor?" diye sorarsın.</p>
+</div>
+
+<div class="kutu">
+  <p class="etiket" style="margin-top:0">Kendi hedefin (P4C Yolculuğu)</p>
+  <p>Bağlantı kurma. Oturumda en az 3 kez sor: <i>"Bu, [ad]'ın söylediğiyle nasıl ilişkili?"</i> ya da <i>"Kim bu fikre bir şey eklemek ister?"</i></p>
+</div>
+
+<!-- ADIM 1 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">1</span><h2>Kimse görmeseydi</h2><span class="sure">10 dk</span></div>
+  <p class="soyle">"Bu duvar 'kesinlikle yanlış', şu duvar 'hiç yanlış değil'. Okuduğum durumda kimse sizi görmüyor ve asla öğrenmeyecek. Çizgide yerinizi alın."</p>
+  <p>Sırayla oku: <b>sınavda kopya çekmek · yerde bulduğun parayı almak · birinin mesajlarını okumak · biletsiz otobüse binmek · kimse bilmeden birine iyilik yapmak</b>.</p>
+  <ul>
+    <li>Uçtakilere: <i>"Neden orada?"</i> Ortadakine: <i>"Seni ortada tutan ne?"</i></li>
+    <li>Bir durumda sor: <i>"Biri görseydi yerin değişir miydi?"</i> Yer değiştiren olursa bunu not al; 4. adımda geri çağıracaksın.</li>
+    <li>"İyilik" kartında herkes "hiç yanlış değil" tarafına gidecektir. Sor: <i>"Kimse bilmezse bu iyilik daha mı değerli, daha mı az değerli?"</i></li>
+  </ul>
+  <p class="soyle">Son turda: "Kopya için durduğunuz yeri aklınızda tutun. Sonda buraya döneceğiz."</p>
+</div>
+
+<!-- ADIM 2 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">2</span><h2>Hikâye ve Açık Soru</h2><span class="sure">10 dk</span></div>
+  <p>Gyges'in hikâyesini kitaptan olduğu gibi oku. Kitaptaki Açık Soruları sırasıyla kullan. Aşağıdaki soru kitaptaki soruların yerine değil, yanında durur.</p>
+  <p class="soyle">"Gyges yüzüğü bulana kadar dürüst bir çobandı. Yüzük onu mu değiştirdi, yoksa içinde zaten olanı mı ortaya çıkardı?"</p>
+  <ul>
+    <li>El kaldırarak oylat: <b>yüzük değiştirdi / zaten içindeydi / başka bir şey</b>. Tahtaya üç sütun aç, sayıları yaz.</li>
+    <li>Her sütundan bir kişi gerekçesini söylesin.</li>
+    <li>"Herkes Gyges gibi yapardı" diyen çıkarsa sadece tahtaya yaz: <b>"Herkes yapardı."</b> Bu cümle 4. adımın kapısı.</li>
+  </ul>
+</div>
+
+<!-- ADIM 3 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">3</span><h2>İsimsiz kâğıtlar</h2><span class="sure">15 dk</span></div>
+  <p class="soyle">"Herkes küçük kâğıdına şu cümleyi tamamlasın: 'Yüzük bir gün bende olsaydı ilk yapacağım şey…' İsim yazmıyoruz. Katlayın, kutuya atın."</p>
+  <ul>
+    <li>Kutuyu karıştır, kâğıtları sesli oku. Yorum yapma, gülüşmelere izin ver.</li>
+    <li>Tahtaya üç sütun aç: <b>kimseye dokunmuyor · birine zarar veriyor · birine iyilik</b>. Grup her kâğıdı birlikte bir sütuna koysun.</li>
+  </ul>
+  <p class="soyle">"Bir soru: Bu kâğıtlara neden isminizi yazmadık?"</p>
+  <ul>
+    <li>Asıl an bu. İsimsiz kâğıt küçük bir Gyges yüzüğüydü. Bunu kendileri fark etsin; fark etmezlerse sor: <i>"İsimsiz yazmak, görünmez olmaya benziyor mu?"</i></li>
+    <li>Sonra: <i>"İsmimiz olsaydı kâğıtlarda ne değişirdi? Hangisi daha 'gerçek' cevap: isimli mi, isimsiz mi?"</i></li>
+  </ul>
+  <div class="tikanirsa"><b>Tıkanırsa:</b> "İnternette isimsiz hesaplar da bir yüzük mü? Orada insanlar nasıl davranıyor?"</div>
+</div>
+
+<!-- ADIM 4 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">4</span><h2>Glaukon'un meydan okuması</h2><span class="sure">20 dk</span></div>
+  <p class="soyle">"Bu hikâyeyi Platon, Glaukon adında birine anlattırıyor. Glaukon şöyle diyor: İki yüzük yapalım. Birini en dürüst insana, birini en kötü insana verelim. İkisi de sonunda aynı şeyleri yapar. Yani kimse isteyerek iyi değil; sadece yakalanmaktan korkuyoruz."</p>
+  <p>Tahtaya yaz: <b>"İnsanlar yalnızca yakalanmaktan korktukları için iyidir."</b> Sor: <i>"Katılıyor musunuz? Bu iddiayı yıkmak için ne gerekir?"</i></p>
+  <ul>
+    <li>2. adımdaki "Herkes yapardı" cümlesini ve 1. adımda yer değiştirenleri geri çağır: <i>"Biri görünce yer değiştirenler vardı. Bu Glaukon'u haklı mı çıkarıyor?"</i></li>
+    <li>Karşı örnek iste: <i>"Kimse görmezken iyi davrandığın bir an oldu mu? Neden?"</i> Biri "vicdan" derse: <i>"Vicdan da içimizdeki bir göz mü? O zaman hiç görünmez olabilir miyiz?"</i></li>
+  </ul>
+  <p class="etiket">İki hayat</p>
+  <p class="soyle">"Glaukon bir seçim daha sunuyor. Birinci hayat: gerçekten kötüsün ama herkes seni iyi biliyor, saygı görüyorsun. İkinci hayat: gerçekten iyisin ama herkes seni kötü biliyor, kimse sana güvenmiyor. Hangisini seçerdiniz?"</p>
+  <ul>
+    <li>Odanın iki yanına ayrılsınlar. Her taraftan iki kişi konuşsun.</li>
+    <li>"İkincisi, çünkü kendimi biliyorum" derlerse: <i>"Kendini bilmek, herkesin sana güvenmemesine değer mi? Neden?"</i></li>
+    <li>"Birincisi, çünkü sonuçta kimse bilmiyor" derlerse: <i>"Sen biliyorsun. Bu bir şey değiştirir mi?"</i></li>
+  </ul>
+  <div class="tikanirsa"><b>Tıkanırsa:</b> "Bir arkadaşın var ve kimse görmeyecekken bile sana hep dürüst. Bir diğeri sadece görülürken dürüst. Farkı nasıl anlarsın? Hangisine sırrını verirsin?"</div>
+</div>
+
+<!-- ADIM 5 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">5</span><h2>Kendi hayatına taşı</h2><span class="sure">20 dk</span></div>
+  <p>Aşağıdakilerden <b>ikisini</b> seç. Önce ikililer 5 dakika konuşsun, sonra çemberde paylaşılsın. Çemberde herkesin konuşması gerekmez; arkadaşının söylediğini aktarmak da olur.</p>
+  <ol style="list-style-type: lower-alpha">
+    <li><b>Kimse görmezken yaptığın şeyler mi seni sen yapar, yoksa herkesin gördükleri mi?</b></li>
+    <li>Telefonun, odan, kulaklığın: <b>Hayatında senin "yüzüğün" olan bir yer var mı?</b> Orada farklı biri misin?</li>
+    <li>Bir kural koyulsa ve hiç denetlenmese uyar mıydın? <b>Hangi kurala uyardın, hangisine uymazdın, neden?</b></li>
+    <li>Arkadaşın yüzüğü bulsa ve sana söylese, <b>ona ne derdin?</b></li>
+  </ol>
+  <div class="tikanirsa"><b>Tıkanırsa:</b> "Bir öğretmen sınıftan çıktığında sınıf nasıl değişiyor? O beş dakikada kim olduğunuzu ne gösteriyor?"</div>
+</div>
+
+<!-- ADIM 6 -->
+<div class="adim">
+  <div class="adim-bas"><span class="no">6</span><h2>Kapanış: yüzüğü ne yaparsın?</h2><span class="sure">15 dk</span></div>
+  <p class="etiket">a) Çizgiye dönüş (5 dk, sözlü)</p>
+  <p class="soyle">"Baştaki çizgiye dönelim. Kimse görmezken sınavda kopya çekmek: şimdi nerede durursunuz?"</p>
+  <ul>
+    <li>Yeri değişenler tek cümleyle nedenini söyler: <i>"Şunu duyunca kaydım: …"</i></li>
+    <li>Yeri değişmeyenlere bir soru: <i>"Seni en çok kim zorladı?"</i></li>
+  </ul>
+  <p class="etiket">b) Yüzüğü ne yaparsın? (10 dk)</p>
+  <p class="soyle">"Herkesin elinde bir kâğıt yüzük var. Masada üç kutu: TAKARIM, SAKLARIM, ATARIM. Yüzüğünüzü bir kutuya atın. Ama önce yüzüğün içine bir kelime yazın: neden?"</p>
+  <ul>
+    <li>Kutuları birlikte say, sonuçları tahtaya yaz. Her kutudan isteyen biri kelimesini okusun.</li>
+    <li>Yüzükleri ve isimsiz kâğıtları topla. Cumartesi çalışma paylaşımına malzeme olur.</li>
+  </ul>
+</div>
+
+</body>
+</html>
