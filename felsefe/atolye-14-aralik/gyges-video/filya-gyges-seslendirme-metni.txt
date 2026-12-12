@@ -1,0 +1,17 @@
+Filya · Gyges'in Yüzüğü · Reels seslendirme metni
+Video: filya-gyges-reels-sessiz.mp4 (dikey 1080x1920, 54 sn, sessiz)
+Ses: sakin, meraklı, sıcak bir anlatıcı. "Gyges" kelimesi "Giges" diye okunur. Arkada yumuşak piyano ya da akustik altlık olabilir (telifsiz).
+
+0:00–0:03,5   Kimse sizi göremeseydi… ne yapardınız?
+0:04–0:09     Çok eskiden, Lidya'da, Gyges adında bir çoban yaşardı.
+0:10–0:15     Bir gün fırtına koptu. Yer sarsıldı ve toprak yarıldı.
+0:16–0:22     Gyges yarığın dibine indi. Orada tunçtan, içi boş, kocaman bir at buldu.
+0:23–0:28     Atın içinde bir dev yatıyordu. Parmağında altın bir yüzük vardı.
+0:29–0:34     Gyges yüzüğü taktı. Bir gün çobanlarla otururken taşını içeri çevirdi… ve görünmez oldu.
+0:34,5–0:40   Taşı dışarı çevirdi: yeniden göründü.
+0:40–0:44     Şimdi bu yüzük sizin parmağınızda.
+0:44,5–0:50   Kimse sizi görmüyor. Kimse bilmeyecek. Ne yapardınız?
+0:50–0:54     Filya. Sorunu soruya çevirmek.
+
+Gemini'ye örnek istek:
+"Bu dikey videoya Türkçe seslendirme ekle. Metni aşağıdaki zamanlara oturt; her cümle ekrandaki yazıyla aynı anda başlasın. Sakin, meraklı, sıcak bir anlatıcı sesi kullan. 'Gyges' adını 'Giges' diye oku. İstersen arkaya çok kısık, telifsiz bir piyano altlığı ekle. Videonun süresini ve görüntüsünü değiştirme."
