@@ -58,8 +58,12 @@ li { margin: .5mm 0; }
 .k { min-width: 0; height: 66mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6mm; font-family: "Literata"; font-weight: 600; font-size: 17pt; line-height: 1.2; }
 .k.yon.buyuk { height: 130mm; font-size: 28pt; }
 .k.yon { background: var(--sari); font-family: "Albert Sans"; font-weight: 800; font-size: 19pt; }
-.serit { height: 24mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: space-between; padding: 0 8mm; font-family: "Literata"; font-size: 11pt; margin-bottom: 2mm; }
-.serit span { color: #4C584F; font-family: "Albert Sans"; font-size: 9pt; }
+.neden { font-size: 9.3pt; color: #3d4a41; background: #FAF7E3; border-left: 1.2mm solid var(--turuncu); padding: 1.6mm 3mm; margin: 0 0 2mm; }
+.neden b { color: var(--koyu); }
+.iplik { background: var(--raised); border: .35mm solid var(--line); border-radius: 4mm; padding: 3.5mm 4.5mm; margin-top: 5mm; }
+.iplik ol { padding-left: 5mm; }
+.a4 { counter-reset: a; }
+.a4 h2 { margin-top: 6mm; }
 </style>
 
 <body>
@@ -75,12 +79,24 @@ li { margin: .5mm 0; }
   <tr><td class="dk">15 dk</td><td class="ad">3. İsimsiz kâğıtlar</td><td>"Yüzük bende olsaydı ilk…": isimsiz yazılır, karıştırılır, okunur</td></tr>
   <tr><td class="dk">20 dk</td><td class="ad">4. Glaukon'un meydan okuması</td><td>İki yüzük, iki hayat: iyi görünen mi, iyi olan mı?</td></tr>
   <tr><td class="dk">20 dk</td><td class="ad">5. Kendi hayatına taşı</td><td>İkililer, sonra çember</td></tr>
-  <tr class="vurgu"><td class="dk">15 dk</td><td class="ad">6. Kapanış: yüzüğü ne yaparsın?</td><td>Çizgiye dönüş; kâğıt yüzük üç kutudan birine</td></tr>
+  <tr class="vurgu"><td class="dk">15 dk</td><td class="ad">6. Kapanış: yüzüğü ne yaparsın?</td><td>Çizgiye dönüş; kâğıt yüzük üç seçenekten birine</td></tr>
 </table>
 
 <div class="kutu-sari">
   <p class="etiket" style="margin-top:0">Bu oturumda neyin peşindeyiz?</p>
   <p>"Kimse görmese ne yapardın?" sorusunun eğlencesinden "Neden iyi olalım?" sorusuna inmek. Platon'un Glaukon'u adaletin yalnızca yakalanma korkusu olduğunu söyler. Öğrenciler bu iddiayı ciddiye alıp sınasın. Sen cevap vermezsin. Sen yalnızca "Neden?", "Bir örnek verir misin?" ve "Kim katılmıyor?" diye sorarsın.</p>
+</div>
+
+<div class="iplik">
+  <p class="etiket" style="margin-top:0">Akışın ipliği: her adım bir sonrakine ne taşıyor?</p>
+  <ol>
+    <li><b>Çizgi</b> → sezgiler ortaya çıkar. "Biri görseydi yerimi değiştirirdim" diyenler 4. adımda kanıt olur; çizgiye 6. adımda dönülür.</li>
+    <li><b>Hikâye</b> → herkesin konuşacağı ortak örnek. Çıkan "Herkes yapardı" cümlesi 4. adımın kapısıdır.</li>
+    <li><b>İsimsiz kâğıtlar</b> → yüzüğü kendileri yaşar. Görünmezken ne yazdıkları, 4. adımda Glaukon'un iddiasını sınamanın verisidir.</li>
+    <li><b>Glaukon</b> → asıl felsefi soru: Neden iyi olalım? 1–3'ten gelen malzemeyle sınanır.</li>
+    <li><b>Kendi hayatı</b> → soru hikâyeden çıkıp onların telefonuna, odasına, kurallarına iner.</li>
+    <li><b>Kapanış</b> → 1. adımdaki çizgiye dönüş değişimi görünür kılar; yüzük seçimi soruyu kişisel bir karara çevirir.</li>
+  </ol>
 </div>
 
 <div class="kutu">
@@ -91,6 +107,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 1 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">1</span><h2>Kimse görmeseydi</h2><span class="sure">10 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Hikâyeden önce herkes kendi sezgisini ortaya koysun; sonra hikâye bu sezgileri sınar. <b>Bağlantı:</b> Yer değiştirenler 4. adımda geri çağrılır; çizgiye kapanışta dönülür.</p>
   <p class="soyle">"Bu duvar 'kesinlikle yanlış', şu duvar 'hiç yanlış değil'. Okuduğum durumda kimse sizi görmüyor ve asla öğrenmeyecek. Çizgide yerinizi alın."</p>
   <p>Sırayla oku: <b>sınavda kopya çekmek · yerde bulduğun parayı almak · birinin mesajlarını okumak · biletsiz otobüse binmek · kimse bilmeden birine iyilik yapmak</b>.</p>
   <ul>
@@ -104,6 +121,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 2 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">2</span><h2>Hikâye ve Açık Soru</h2><span class="sure">10 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Sezgiler ortada; şimdi hepsinin konuşabileceği ortak bir örnek gerekiyor. <b>Bağlantı:</b> "Herkes yapardı" cümlesi 4. adımı açar.</p>
   <p>Gyges'in hikâyesini kitaptan olduğu gibi oku. Kitaptaki Açık Soruları sırasıyla kullan. Aşağıdaki soru kitaptaki soruların yerine değil, yanında durur.</p>
   <p class="soyle">"Gyges yüzüğü bulana kadar dürüst bir çobandı. Yüzük onu mu değiştirdi, yoksa içinde zaten olanı mı ortaya çıkardı?"</p>
   <ul>
@@ -116,9 +134,10 @@ li { margin: .5mm 0; }
 <!-- ADIM 3 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">3</span><h2>İsimsiz kâğıtlar</h2><span class="sure">15 dk</span></div>
-  <p class="soyle">"Herkes küçük kâğıdına şu cümleyi tamamlasın: 'Yüzük bir gün bende olsaydı ilk yapacağım şey…' İsim yazmıyoruz. Katlayın, kutuya atın."</p>
+  <p class="neden"><b>Neden şimdi:</b> Hikâyeyi dinlediler; şimdi yüzüğü kendileri denesin. İsimsizlik, görünmezliğin sınıftaki hali. <b>Bağlantı:</b> Yazdıkları, 4. adımda Glaukon'un iddiasının kanıtı ya da karşı örneği olur.</p>
+  <p class="soyle">"Herkes küçük kâğıdına şu cümleyi tamamlasın: 'Yüzük bir gün bende olsaydı ilk yapacağım şey…' İsim yazmıyoruz. Katlayın, ortaya atın."</p>
   <ul>
-    <li>Kutuyu karıştır, kâğıtları sesli oku. Yorum yapma, gülüşmelere izin ver.</li>
+    <li>Kâğıtları karıştır, sesli oku. Yorum yapma, gülüşmelere izin ver.</li>
     <li>Tahtaya üç sütun aç: <b>kimseye dokunmuyor · birine zarar veriyor · birine iyilik</b>. Grup her kâğıdı birlikte bir sütuna koysun.</li>
   </ul>
   <p class="soyle">"Bir soru: Bu kâğıtlara neden isminizi yazmadık?"</p>
@@ -132,6 +151,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 4 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">4</span><h2>Glaukon'un meydan okuması</h2><span class="sure">20 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Ortada üç malzeme var: çizgideki sezgiler, "Herkes yapardı" ve isimsiz kâğıtlar. Şimdi asıl soruyu soruyoruz. <b>Bağlantı:</b> Buradaki iki hayat seçimi 5. adımda onların gerçek hayatına taşınır.</p>
   <p class="soyle">"Bu hikâyeyi Platon, Glaukon adında birine anlattırıyor. Glaukon şöyle diyor: İki yüzük yapalım. Birini en dürüst insana, birini en kötü insana verelim. İkisi de sonunda aynı şeyleri yapar. Yani kimse isteyerek iyi değil; sadece yakalanmaktan korkuyoruz."</p>
   <p>Tahtaya yaz: <b>"İnsanlar yalnızca yakalanmaktan korktukları için iyidir."</b> Sor: <i>"Katılıyor musunuz? Bu iddiayı yıkmak için ne gerekir?"</i></p>
   <ul>
@@ -151,6 +171,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 5 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">5</span><h2>Kendi hayatına taşı</h2><span class="sure">20 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Felsefi soru netleşti; şimdi hikâyeden çıkıp kendi hayatlarına baksınlar. <b>Bağlantı:</b> Konuştukları, kapanıştaki yüzük kararının gerekçesi olur.</p>
   <p>Aşağıdakilerden <b>ikisini</b> seç. Önce ikililer 5 dakika konuşsun, sonra çemberde paylaşılsın. Çemberde herkesin konuşması gerekmez; arkadaşının söylediğini aktarmak da olur.</p>
   <ol style="list-style-type: lower-alpha">
     <li><b>Kimse görmezken yaptığın şeyler mi seni sen yapar, yoksa herkesin gördükleri mi?</b></li>
@@ -164,6 +185,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 6 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">6</span><h2>Kapanış: yüzüğü ne yaparsın?</h2><span class="sure">15 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Oturum bitiyor; ne değiştiğini görmek ve soruyu kişisel bir karara bağlamak için. <b>Bağlantı:</b> 1. adımdaki çizgiye döner; yüzükler Cumartesi paylaşımına gider.</p>
   <p class="etiket">a) Çizgiye dönüş (5 dk, sözlü)</p>
   <p class="soyle">"Baştaki çizgiye dönelim. Kimse görmezken sınavda kopya çekmek: şimdi nerede durursunuz?"</p>
   <ul>
@@ -171,9 +193,9 @@ li { margin: .5mm 0; }
     <li>Yeri değişmeyenlere bir soru: <i>"Seni en çok kim zorladı?"</i></li>
   </ul>
   <p class="etiket">b) Yüzüğü ne yaparsın? (10 dk)</p>
-  <p class="soyle">"Herkesin elinde bir kâğıt yüzük var. Masada üç kutu: TAKARIM, SAKLARIM, ATARIM. Yüzüğünüzü bir kutuya atın. Ama önce yüzüğün içine bir kelime yazın: neden?"</p>
+  <p class="soyle">"Herkes kâğıt şeridinden yüzüğünü yapsın. Önce şeridin içine bir kelime yazın: neden? Sonra uçlarını birleştirin. Yerde üç kâğıt var: TAKARIM, SAKLARIM, ATARIM. Yüzüğünüzü birinin üstüne bırakın."</p>
   <ul>
-    <li>Kutuları birlikte say, sonuçları tahtaya yaz. Her kutudan isteyen biri kelimesini okusun.</li>
+    <li>Yüzükleri birlikte say, sonuçları tahtaya yaz. Her kâğıttan isteyen biri kelimesini okusun.</li>
     <li>Yüzükleri ve isimsiz kâğıtları topla. Cumartesi çalışma paylaşımına malzeme olur.</li>
   </ul>
 </div>

@@ -58,8 +58,12 @@ li { margin: .5mm 0; }
 .k { min-width: 0; height: 66mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6mm; font-family: "Literata"; font-weight: 600; font-size: 17pt; line-height: 1.2; }
 .k.yon.buyuk { height: 130mm; font-size: 28pt; }
 .k.yon { background: var(--sari); font-family: "Albert Sans"; font-weight: 800; font-size: 19pt; }
-.serit { height: 24mm; border: .3mm dashed #6E7A6F; display: flex; align-items: center; justify-content: space-between; padding: 0 8mm; font-family: "Literata"; font-size: 11pt; margin-bottom: 2mm; }
-.serit span { color: #4C584F; font-family: "Albert Sans"; font-size: 9pt; }
+.neden { font-size: 9.3pt; color: #3d4a41; background: #FAF7E3; border-left: 1.2mm solid var(--turuncu); padding: 1.6mm 3mm; margin: 0 0 2mm; }
+.neden b { color: var(--koyu); }
+.iplik { background: var(--raised); border: .35mm solid var(--line); border-radius: 4mm; padding: 3.5mm 4.5mm; margin-top: 5mm; }
+.iplik ol { padding-left: 5mm; }
+.a4 { counter-reset: a; }
+.a4 h2 { margin-top: 6mm; }
 </style>
 
 <body>
@@ -75,12 +79,23 @@ li { margin: .5mm 0; }
   <tr><td class="dk">10 dk</td><td class="ad">Ara</td><td>Sandalyeler çember olur</td></tr>
   <tr><td class="dk">30 dk</td><td class="ad">3. Soru merdiveni</td><td>Hedefe ulaşmak · iki hayat · okyanus ve su</td></tr>
   <tr><td class="dk">12 dk</td><td class="ad">4. Kapılar</td><td>İyi bir hayat için hangisi olmazsa olmaz?</td></tr>
-  <tr class="vurgu"><td class="dk">8 dk</td><td class="ad">5. Kapanış</td><td>"Benim suyum" kartı, eve götürülür</td></tr>
+  <tr class="vurgu"><td class="dk">8 dk</td><td class="ad">5. Kapanış</td><td>"Benim suyum" kâğıdı, eve götürülür</td></tr>
 </table>
 
 <div class="kutu-sari">
   <p class="etiket" style="margin-top:0">Bu oturumda neyin peşindeyiz?</p>
   <p>Katılımcılar "İyi bir hayat, hayallerine ulaştığın hayattır" cevabını kendi hayatlarıyla sınasın. Joe hayaline ulaşır ve boşluk hisseder; hiçbir şeyden hoşlanmayan 22 ise sıradan şeylerde yaşamak için bir sebep bulur. Yetişkinlerle de kural aynı: sen cevap vermezsin, deneyim anlatısını düşünceye çevirirsin: "Bu sizin için neyi gösteriyor?"</p>
+</div>
+
+<div class="iplik">
+  <p class="etiket" style="margin-top:0">Akışın ipliği: her adım bir sonrakine ne taşıyor?</p>
+  <ol>
+    <li><b>Tanışma</b> → çocukluk hayalleri ortaya çıkar; 3. adımda "hedefe ulaşmak" basamağında geri çağrılır. İzleme görevi bütün filmi tek soruya bağlar.</li>
+    <li><b>Üç durak</b> → aynı kavram (amaç) üç koşulda sınanır: amaç saplantıya dönünce (1), hiç büyük amaç yokken (2), amaca ulaşınca (3). Buradaki ham sezgiler 3. adımın malzemesidir.</li>
+    <li><b>Soru merdiveni</b> → durak sezgileri gerekçeye dönüşür. 1. basamak 3. durağı, 2. basamak 2. durağı, 3. basamak Dorothea'nın hikâyesini geri çağırır.</li>
+    <li><b>Kapılar</b> → konuşulan her şey tek bir seçimde yan yana konur; ters sorular tek kapının yetmediğini gösterir.</li>
+    <li><b>Kapanış</b> → soru akşamdan çıkıp katılımcının haftasına taşınır.</li>
+  </ol>
 </div>
 
 <div class="kutu">
@@ -91,6 +106,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 1 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">1</span><h2>Tanışma ve izleme görevi</h2><span class="sure">8 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Film başlamadan herkes kendi hayatından bir parça getirsin; film o parçaya konuşur. <b>Bağlantı:</b> Çocukluk hayalleri 3. adımın 1. basamağında geri çağrılır.</p>
   <p class="soyle">"Adınızı ve şunu söyleyin: Çocukken 'Büyüyünce ne olacaksın?' diye sorduklarında cevabınız neydi?"</p>
   <ul>
     <li>Tek cümlelik bir tur. Yorum yapma, sadece teşekkür et. Gülüşmeler grubu ısıtır.</li>
@@ -103,6 +119,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 2 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">2</span><h2>Film ve üç durak</h2><span class="sure">115 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Sezgiler sıcakken yakalanır; filmin sonunda unutulurlar. Her durak "amaç" kavramını yeni bir koşulda sınar. <b>Bağlantı:</b> Her durak, 3. adımda bir basamağa döner.</p>
   <p><b>Duraklarda:</b> Filmi durdur, ışığı yarıya aç. Açık Soruyu tek başına sor ve tahtaya yaz. Yarım dakika sessizlik, bir dakika yanındakiyle konuşma, sonra 3–4 cevap. Cevapları onaylama, birbirine bağla. Bir durak 5 dakikayı geçmesin; uzun konuşmayı "Bunu ikinci yarıya saklayalım" diye tahtaya not et. Dakikalar yaklaşıktır, filmi önceden izleyip durakları oynatıcında işaretle.</p>
 
   <p class="etiket">Durak 1 · yaklaşık 25–35. dk · Kayıp ruhlar</p>
@@ -124,6 +141,7 @@ li { margin: .5mm 0; }
 <!-- ADIM 3 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">3</span><h2>Soru merdiveni</h2><span class="sure">30 dk</span></div>
+  <p class="neden"><b>Neden şimdi:</b> Film bitti, duraklarda ham sezgiler toplandı; şimdi onları gerekçeye çeviriyoruz. <b>Bağlantı:</b> Basamaklar durakları geri çağırır; varılan yer 4. adımdaki seçimin gerekçesi olur.</p>
   <p>Aradan sonra çemberde. Önce tek kelimelik bir tur: <i>"Film size ne hissettirdi?"</i> Pas serbest. Sonra üç basamak, her biri yaklaşık 10 dakika.</p>
 
   <p class="etiket">1. basamak · Hedefe ulaşmak</p>
@@ -154,7 +172,8 @@ li { margin: .5mm 0; }
 <!-- ADIM 4 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">4</span><h2>Kapılar</h2><span class="sure">12 dk</span></div>
-  <p>Odanın beş köşesine beş kapı kartı: <b>Başarı · Sevdiklerim · Bir amaç · Küçük anlar · Kendim olmak</b>.</p>
+  <p class="neden"><b>Neden şimdi:</b> Merdivende parçalar tek tek konuşuldu; şimdi hepsini yan yana koyup seçtiriyoruz. Uzun oturuştan sonra hareket de iyi gelir. <b>Bağlantı:</b> Seçilen kapı, kapanışta yazılacak "su"nun ipucudur.</p>
+  <p>Odanın beş köşesine beş kâğıt: <b>Başarı · Sevdiklerim · Bir amaç · Küçük anlar · Kendim olmak</b>.</p>
   <p class="soyle">"Herkes ayağa. Son büyük soru: İyi bir hayat için hangisi olmazsa olmaz? Bir kapı seçin ve önüne gidin. İki kapı arasında durmak da serbest."</p>
   <ul>
     <li>Her kapı bir dakikada gerekçesini toplasın ve bir sözcü seçsin.</li>
@@ -171,9 +190,10 @@ li { margin: .5mm 0; }
 <!-- ADIM 5 -->
 <div class="adim">
   <div class="adim-bas"><span class="no">5</span><h2>Kapanış: benim suyum</h2><span class="sure">8 dk</span></div>
-  <p class="soyle">"Herkesin elinde bir kart var. Üzerine bir şey yazın: bu hafta fark etmek istediğiniz bir 'su'. Her gün yanınızda olan ama okyanus olduğunu unuttuğunuz bir şey. Kart sizde kalacak, kimseye vermiyorsunuz."</p>
+  <p class="neden"><b>Neden şimdi:</b> Soru açık kalacak; onu akşamdan çıkarıp haftaya taşımak için. <b>Bağlantı:</b> Okyanus ve su (3. basamak) kişisel bir dikkat görevine dönüşür.</p>
+  <p class="soyle">"Herkesin elinde bir kâğıt var. Üstüne 'Benim suyum' yazın, altına da şunu: bu hafta fark etmek istediğiniz bir 'su'. Her gün yanınızda olan ama okyanus olduğunu unuttuğunuz bir şey. Kâğıt sizde kalacak, kimseye vermiyorsunuz."</p>
   <ul>
-    <li>2 dakika yazma. Sonra isteyen kartını okusun; okumak zorunlu değil.</li>
+    <li>2 dakika yazma. Sonra isteyen kâğıdını okusun; okumak zorunlu değil.</li>
     <li>Son söz, sonuç söylemeden: <i>"Akşamın sorusu açık kalıyor: İyi bir hayat için bir amaca ihtiyacımız var mı? Cevabı bu akşam bulmamız gerekmiyor. Teşekkür ederim."</i></li>
   </ul>
 </div>
